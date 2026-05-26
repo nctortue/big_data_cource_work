@@ -1,0 +1,88 @@
+{
+  "id": "pattern_multiple_brokers2",
+  "doc_title": "MultipleBrokers2 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "MultipleBrokers2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/MultipleBrokers2.java",
+      "copied_to": "ready_made_examples_of_models/MultipleBrokers2.java"
+    }
+  ],
+  "text_for_embedding": "MultipleBrokers2 model generation pattern. Document type: composition_pattern. pattern_name: multiple_brokers2. goal: An example showing how to create VMs and Cloudlets for multiple customers, each one represented by a DatacenterBroker object.. construction_order: create CloudSimPlus simulation; start simulation using simulation.start(); print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); create DatacenterBrokerSimple using simulation; create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances; create VmSimple list; submit VM list using broker.submitVmList(vmList). required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmSchedulerTimeShared. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\ncreateVmsAndCloudlets();\nsimulation.start();\nbrokers.get(1).submitCloudlet(cloudlet);\nbroker.submitCloudlet(cloudlet);\nprivate void createVmsAndCloudlets() {\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nbrokerList.add(new DatacenterBrokerSimple(simulation));\nprivate Datacenter createDatacenter() {\nfinal var host = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\n.setRamProvisioner(ramProvisioner)\n.setBwProvisioner(bwProvisioner)\n.setVmScheduler(vmScheduler);\nnew VmSimple(this.vmList.size()+i, 1000, VM_PES)\n.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nbroker.submitVmList(vmList);\nbroker.submitCloudletList(cloudletList);\nfinal var utilization = new UtilizationModelFull();\nfinal var cloudlet = new CloudletSimple(id, length, CLOUDLET_PES);\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModel(utilization);",
+  "metadata": {
+    "document_id": "pattern_multiple_brokers2",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "multiple_brokers2",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "MultipleBrokers2.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "multiple_brokers2",
+    "goal": "An example showing how to create VMs and Cloudlets for multiple customers, each one represented by a DatacenterBroker object.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "create DatacenterBrokerSimple using simulation",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\ncreateVmsAndCloudlets();\nsimulation.start();\nbrokers.get(1).submitCloudlet(cloudlet);\nbroker.submitCloudlet(cloudlet);\nprivate void createVmsAndCloudlets() {\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nbrokerList.add(new DatacenterBrokerSimple(simulation));\nprivate Datacenter createDatacenter() {\nfinal var host = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\n.setRamProvisioner(ramProvisioner)\n.setBwProvisioner(bwProvisioner)\n.setVmScheduler(vmScheduler);\nnew VmSimple(this.vmList.size()+i, 1000, VM_PES)\n.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nbroker.submitVmList(vmList);\nbroker.submitCloudletList(cloudletList);\nfinal var utilization = new UtilizationModelFull();\nfinal var cloudlet = new CloudletSimple(id, length, CLOUDLET_PES);\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModel(utilization);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

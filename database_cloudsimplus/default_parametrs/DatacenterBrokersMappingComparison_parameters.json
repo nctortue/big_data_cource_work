@@ -1,0 +1,57 @@
+{
+  "id": "config_datacenter_brokers_mapping_comparison_parameters",
+  "doc_title": "DatacenterBrokersMappingComparison default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "DatacenterBrokersMappingComparison.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterBrokersMappingComparison.java",
+      "copied_to": "default_parametrs/DatacenterBrokersMappingComparison.java"
+    }
+  ],
+  "text_for_embedding": "DatacenterBrokersMappingComparison default parameters. Document type: configuration_context. config_name: datacenter_brokers_mapping_comparison_parameters. generation_notes: Use when generating a model similar to DatacenterBrokersMappingComparison.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOSTS_TO_CREATE=100; VMS_TO_CREATE=50; CLOUDLETS_TO_CREATE=100; RAM=2048; BW=10000; STORAGE=1000000; MIPS=1000; FILE_SIZE=300; OUTPUT_SIZE=300; CLOUDLET_LENGTH=400000",
+  "metadata": {
+    "document_id": "config_datacenter_brokers_mapping_comparison_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "datacenter_brokers_mapping_comparison_parameters"
+    ],
+    "source_files": [
+      "DatacenterBrokersMappingComparison.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "datacenter_brokers_mapping_comparison_parameters",
+    "defaults": {
+      "HOSTS_TO_CREATE": 100,
+      "VMS_TO_CREATE": 50,
+      "CLOUDLETS_TO_CREATE": 100,
+      "RAM": 2048,
+      "BW": 10000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300,
+      "CLOUDLET_LENGTH": 400000
+    },
+    "generation_notes": [
+      "Use when generating a model similar to DatacenterBrokersMappingComparison."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

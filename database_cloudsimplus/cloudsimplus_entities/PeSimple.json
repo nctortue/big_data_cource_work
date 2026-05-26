@@ -1,0 +1,89 @@
+{
+  "id": "entity_pe_simple",
+  "doc_title": "PeSimple generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample2.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample2.java"
+    },
+    {
+      "file_name": "NetworkVmExampleAbstract.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmExampleAbstract.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmExampleAbstract.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleSimpleApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleSimpleApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleSimpleApp.java"
+    }
+  ],
+  "text_for_embedding": "PeSimple generation context. Document type: entity_context. entity: PeSimple. purpose_for_generation: Represents a processing element, usually one CPU core with a MIPS capacity.. constructor_patterns: new PeSimple(mips); new PeSimple(1000); new PeSimple(HOST_MIPS); new PeSimple(20000); new PeSimple(1000, new PeProvisionerSimple(). common_methods: getCapacity. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: peList.add(new PeSimple(mips));; peList.add(new PeSimple(1000));; peList.add(new PeSimple(HOST_MIPS));; IntStream.range(0, HOST_PES).forEach(i -> peList.add(new PeSimple(1000)));; final var peSimple = new PeSimple(HOST_MIPS);",
+  "metadata": {
+    "document_id": "entity_pe_simple",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "PeSimple"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkExample2.java",
+      "NetworkVmExampleAbstract.java",
+      "NetworkVmsExampleSimpleApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "PeSimple",
+    "purpose_for_generation": "Represents a processing element, usually one CPU core with a MIPS capacity.",
+    "constructor_patterns": [
+      "new PeSimple(mips)",
+      "new PeSimple(1000)",
+      "new PeSimple(HOST_MIPS)",
+      "new PeSimple(20000)",
+      "new PeSimple(1000, new PeProvisionerSimple()"
+    ],
+    "common_methods": [
+      "getCapacity"
+    ],
+    "created_before": [
+      "HostSimple creation"
+    ],
+    "usually_used_with": [
+      "HostSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "peList.add(new PeSimple(mips));",
+      "peList.add(new PeSimple(1000));",
+      "peList.add(new PeSimple(HOST_MIPS));",
+      "IntStream.range(0, HOST_PES).forEach(i -> peList.add(new PeSimple(1000)));",
+      "final var peSimple = new PeSimple(HOST_MIPS);",
+      ".mapToObj(i -> new PeSimple(1000))\n.collect(toCollection(() -> new ArrayList<>(HOST_PES)));",
+      "final var host0 = new HostSimple(ram, bw, storage, List.of(new PeSimple(20000)));",
+      "cpuCoresList.add(new PeSimple(mips));"
+    ]
+  },
+  "entity": "PeSimple"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "config_dynamic_cloudlets_arrival1_parameters",
+  "doc_title": "DynamicCloudletsArrival1 default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "DynamicCloudletsArrival1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/DynamicCloudletsArrival1.java",
+      "copied_to": "default_parametrs/DynamicCloudletsArrival1.java"
+    }
+  ],
+  "text_for_embedding": "DynamicCloudletsArrival1 default parameters. Document type: configuration_context. config_name: dynamic_cloudlets_arrival1_parameters. generation_notes: Use when generating a model similar to DynamicCloudletsArrival1.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOST_PES_NUMBER=8; VM_PES_NUMBER=HOST_PES_NUMBER/2; NUMBER_OF_CLOUDLETS=VM_PES_NUMBER*2; RAM=512; BW=1000; STORAGE=1000000; MIPS=1000; VM_SIZE=10000; FILE_SIZE=300; OUTPUT_SIZE=300; CLOUDLET_LENGTH=10000; PES_NUMBER=1",
+  "metadata": {
+    "document_id": "config_dynamic_cloudlets_arrival1_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "dynamic_cloudlets_arrival1_parameters"
+    ],
+    "source_files": [
+      "DynamicCloudletsArrival1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "dynamic_cloudlets_arrival1_parameters",
+    "defaults": {
+      "HOST_PES_NUMBER": 8,
+      "VM_PES_NUMBER": "HOST_PES_NUMBER/2",
+      "NUMBER_OF_CLOUDLETS": "VM_PES_NUMBER*2",
+      "RAM": 512,
+      "BW": 1000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "VM_SIZE": 10000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300,
+      "CLOUDLET_LENGTH": 10000,
+      "PES_NUMBER": 1
+    },
+    "generation_notes": [
+      "Use when generating a model similar to DynamicCloudletsArrival1."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

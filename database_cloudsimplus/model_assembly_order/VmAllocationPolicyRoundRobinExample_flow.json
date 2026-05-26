@@ -1,0 +1,83 @@
+{
+  "id": "flow_vm_allocation_policy_round_robin_example",
+  "doc_title": "VmAllocationPolicyRoundRobinExample model assembly order",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "generation_flow",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmAllocationPolicyRoundRobinExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/VmAllocationPolicyRoundRobinExample.java",
+      "copied_to": "model_assembly_order/VmAllocationPolicyRoundRobinExample.java"
+    }
+  ],
+  "text_for_embedding": "VmAllocationPolicyRoundRobinExample model assembly order. Document type: generation_flow. flow_name: vm_allocation_policy_round_robin_example_flow. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; VmAllocationPolicyRoundRobin. guardrails: Preserve the dependency order from the source example.; Submit VMs and Cloudlets through a broker.; Extract results after the simulation finishes unless the model is explicitly event-driven.",
+  "metadata": {
+    "document_id": "flow_vm_allocation_policy_round_robin_example",
+    "internal_doc_type": "generation_flow",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "generation_flow",
+      "vm_allocation_policy_round_robin_example_flow",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyRoundRobin",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "VmAllocationPolicyRoundRobinExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "flow_name": "vm_allocation_policy_round_robin_example_flow",
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyRoundRobin",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "guardrails": [
+      "Preserve the dependency order from the source example.",
+      "Submit VMs and Cloudlets through a broker.",
+      "Extract results after the simulation finishes unless the model is explicitly event-driven."
+    ]
+  }
+}

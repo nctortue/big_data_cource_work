@@ -1,0 +1,74 @@
+{
+  "id": "pattern_for",
+  "doc_title": "for model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkVmExampleAbstract.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmExampleAbstract.java",
+      "copied_to": "ready_made_examples_of_models/NetworkVmExampleAbstract.java"
+    }
+  ],
+  "text_for_embedding": "for model generation pattern. Document type: composition_pattern. pattern_name: for. goal: Generate a CloudSim Plus model based on for.. construction_order: create CloudSimPlus simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterBrokerSimple using simulation; create Host list with PeSimple resources; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList). required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletsTableBuilder; DatacenterBrokerSimple; PeSimple; VmSchedulerTimeShared. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter = createDatacenter();\nsimulation.start();\nnew CloudletsTableBuilder(newCloudletList)\nbrokerList.add(new DatacenterBrokerSimple(simulation, \"App \"+i));\nprotected final NetworkDatacenter createDatacenter() {\n.setRamProvisioner(new ResourceProvisionerSimple())\n.setBwProvisioner(new ResourceProvisionerSimple())\n.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(mips));\nvm.setRam(VM_RAM)\n.setBw(VM_BW)\n.setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nbroker.submitVmList(netVmList);\nbroker.submitCloudletList(netCloudletList);",
+  "metadata": {
+    "document_id": "pattern_for",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "for",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "PeSimple",
+      "VmSchedulerTimeShared"
+    ],
+    "source_files": [
+      "NetworkVmExampleAbstract.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "for",
+    "goal": "Generate a CloudSim Plus model based on for.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "PeSimple",
+      "VmSchedulerTimeShared"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterBrokerSimple using simulation",
+      "create Host list with PeSimple resources",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter = createDatacenter();\nsimulation.start();\nnew CloudletsTableBuilder(newCloudletList)\nbrokerList.add(new DatacenterBrokerSimple(simulation, \"App \"+i));\nprotected final NetworkDatacenter createDatacenter() {\n.setRamProvisioner(new ResourceProvisionerSimple())\n.setBwProvisioner(new ResourceProvisionerSimple())\n.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(mips));\nvm.setRam(VM_RAM)\n.setBw(VM_BW)\n.setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nbroker.submitVmList(netVmList);\nbroker.submitCloudletList(netCloudletList);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

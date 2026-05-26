@@ -1,0 +1,60 @@
+{
+  "id": "config_vm_migration_when_cpu_metric_is_violated_example_parameters",
+  "doc_title": "VmMigrationWhenCpuMetricIsViolatedExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/sla/VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "copied_to": "default_parametrs/VmMigrationWhenCpuMetricIsViolatedExample.java"
+    }
+  ],
+  "text_for_embedding": "VmMigrationWhenCpuMetricIsViolatedExample default parameters. Document type: configuration_context. config_name: vm_migration_when_cpu_metric_is_violated_example_parameters. generation_notes: Use when generating a model similar to VmMigrationWhenCpuMetricIsViolatedExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOST_MIPS_BY_PE=1000; HOST_NUMBER_OF_PES=12; HOST_RAM=500000; HOST_STORAGE=1000000; HOST_BW=100000000L; VM_MIPS=1000; VM_SIZE=1000; VM_RAM=10000; VM_BW=100000; VM_PES_NUM=3; HOSTS=20; VMS=HOSTS; CLOUDLETS_BY_VM=4",
+  "metadata": {
+    "document_id": "config_vm_migration_when_cpu_metric_is_violated_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "vm_migration_when_cpu_metric_is_violated_example_parameters"
+    ],
+    "source_files": [
+      "VmMigrationWhenCpuMetricIsViolatedExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "vm_migration_when_cpu_metric_is_violated_example_parameters",
+    "defaults": {
+      "HOST_MIPS_BY_PE": 1000,
+      "HOST_NUMBER_OF_PES": 12,
+      "HOST_RAM": 500000,
+      "HOST_STORAGE": 1000000,
+      "HOST_BW": "100000000L",
+      "VM_MIPS": 1000,
+      "VM_SIZE": 1000,
+      "VM_RAM": 10000,
+      "VM_BW": 100000,
+      "VM_PES_NUM": 3,
+      "HOSTS": 20,
+      "VMS": "HOSTS",
+      "CLOUDLETS_BY_VM": 4
+    },
+    "generation_notes": [
+      "Use when generating a model similar to VmMigrationWhenCpuMetricIsViolatedExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

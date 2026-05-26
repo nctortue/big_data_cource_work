@@ -1,0 +1,58 @@
+{
+  "id": "config_vms_cpu_usage_example_parameters",
+  "doc_title": "VmsCpuUsageExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmsCpuUsageExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/resourceusage/VmsCpuUsageExample.java",
+      "copied_to": "default_parametrs/VmsCpuUsageExample.java"
+    }
+  ],
+  "text_for_embedding": "VmsCpuUsageExample default parameters. Document type: configuration_context. config_name: vms_cpu_usage_example_parameters. generation_notes: Use when generating a model similar to VmsCpuUsageExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: VMS=2; HOSTS=3; RAM=2048; BW=1000; STORAGE=1000000; MIPS=1000; VM_SIZE=10000; FILE_SIZE=300; OUTPUT_SIZE=300; CLOUDLET_LENGTH=10000; PES_NUMBER=2",
+  "metadata": {
+    "document_id": "config_vms_cpu_usage_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "vms_cpu_usage_example_parameters"
+    ],
+    "source_files": [
+      "VmsCpuUsageExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "vms_cpu_usage_example_parameters",
+    "defaults": {
+      "VMS": 2,
+      "HOSTS": 3,
+      "RAM": 2048,
+      "BW": 1000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "VM_SIZE": 10000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300,
+      "CLOUDLET_LENGTH": 10000,
+      "PES_NUMBER": 2
+    },
+    "generation_notes": [
+      "Use when generating a model similar to VmsCpuUsageExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

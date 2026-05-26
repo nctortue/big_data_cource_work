@@ -1,0 +1,86 @@
+{
+  "id": "pattern_cloudlet_listeners_example2_resource_usage_along_time",
+  "doc_title": "CloudletListenersExample2_ResourceUsageAlongTime model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "CloudletListenersExample2_ResourceUsageAlongTime.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/listeners/CloudletListenersExample2_ResourceUsageAlongTime.java",
+      "copied_to": "ready_made_examples_of_models/CloudletListenersExample2_ResourceUsageAlongTime.java"
+    }
+  ],
+  "text_for_embedding": "CloudletListenersExample2_ResourceUsageAlongTime model generation pattern. Document type: composition_pattern. pattern_name: cloudlet_listeners_example2_resource_usage_along_time. goal: A simple example showing how to create a data center with 1 host and run 1 cloudlet on it.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; submit Cloudlet list using broker.submitCloudletList(cloudletList); submit VM list using broker.submitVmList(vmList); create VmSimple list; create CloudletSimple list; create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerSpaceShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; VmSchedulerTimeShared; VmSimple. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter = createDatacenter();\nthis.broker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nthis.broker.submitCloudletList(cloudletList);\nthis.broker.submitVmList(vmList);\nfinal var vm = new VmSimple(id, mips, VM_PES_NUMBER)\n.setRam(ram).setBw(bw).setSize(size)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nfinal var cpuUtilizationModel = new UtilizationModelStochastic();\nfinal var ramUtilizationModel = new UtilizationModelStochastic();\nfinal var bwUtilizationModel  = new UtilizationModelStochastic();\nnew CloudletSimple(id, length, pesNumber)\n.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModelCpu(cpuUtilizationModel)\n.setUtilizationModelRam(ramUtilizationModel)\n.setUtilizationModelBw(bwUtilizationModel)\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(0);\nreturn new DatacenterSimple(simulation, hostList)\nprivate Host createHost(int id) {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());",
+  "metadata": {
+    "document_id": "pattern_cloudlet_listeners_example2_resource_usage_along_time",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "cloudlet_listeners_example2_resource_usage_along_time",
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "CloudletListenersExample2_ResourceUsageAlongTime.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "cloudlet_listeners_example2_resource_usage_along_time",
+    "goal": "A simple example showing how to create a data center with 1 host and run 1 cloudlet on it.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "create CloudletSimple list",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter = createDatacenter();\nthis.broker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nthis.broker.submitCloudletList(cloudletList);\nthis.broker.submitVmList(vmList);\nfinal var vm = new VmSimple(id, mips, VM_PES_NUMBER)\n.setRam(ram).setBw(bw).setSize(size)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nfinal var cpuUtilizationModel = new UtilizationModelStochastic();\nfinal var ramUtilizationModel = new UtilizationModelStochastic();\nfinal var bwUtilizationModel  = new UtilizationModelStochastic();\nnew CloudletSimple(id, length, pesNumber)\n.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModelCpu(cpuUtilizationModel)\n.setUtilizationModelRam(ramUtilizationModel)\n.setUtilizationModelBw(bwUtilizationModel)\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(0);\nreturn new DatacenterSimple(simulation, hostList)\nprivate Host createHost(int id) {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

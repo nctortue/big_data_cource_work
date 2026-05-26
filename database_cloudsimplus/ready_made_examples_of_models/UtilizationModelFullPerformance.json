@@ -1,0 +1,82 @@
+{
+  "id": "pattern_utilization_model_full_performance",
+  "doc_title": "UtilizationModelFullPerformance model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "UtilizationModelFullPerformance.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/performance/UtilizationModelFullPerformance.java",
+      "copied_to": "ready_made_examples_of_models/UtilizationModelFullPerformance.java"
+    }
+  ],
+  "text_for_embedding": "UtilizationModelFullPerformance model generation pattern. Document type: composition_pattern. pattern_name: utilization_model_full_performance. goal: An example showing how the UtilizationModelFull increases simulation performance and reduces memory utilization.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances; create VmSimple list; create CloudletSimple list. required_entities: CloudSimPlus; CloudletSimple; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmAllocationPolicyFirstFit; VmSimple. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.VmAllocationPolicy;\nimport org.cloudsimplus.allocationpolicies.VmAllocationPolicyFirstFit;\nprivate static final VmAllocationPolicy VM_ALLOCATION_POLICY = new VmAllocationPolicyFirstFit();\nprivate final UtilizationModel um = new UtilizationModelFull();\nnew UtilizationModelFullPerformance();\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nSystem.out.println(\"| Execution time | Simulation time | Max Heap Used | VmAllocationPolicy | Hosts      | VMs        | Cloudlets  | Cloudlet Len | DC Scheduling Interval |\");\nprivate Datacenter createDatacenter() {\n.mapToObj(i -> createHost())\nreturn new DatacenterSimple(simulation, hostList, VM_ALLOCATION_POLICY).setSchedulingInterval(SCHEDULING_INTERVAL);\nprivate Host createHost() {\n.mapToObj(i -> new PeSimple(1000))\nreturn new HostSimple(ramMB, bwMbps, storageMB, peList);\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(1000, VM_PES);\nprivate List<Cloudlet> createCloudlets() {\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES);\ncloudlet.setUtilizationModelCpu(um).setSizes(1024);",
+  "metadata": {
+    "document_id": "pattern_utilization_model_full_performance",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "utilization_model_full_performance",
+      "CloudSimPlus",
+      "CloudletSimple",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmSimple"
+    ],
+    "source_files": [
+      "UtilizationModelFullPerformance.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "utilization_model_full_performance",
+    "goal": "An example showing how the UtilizationModelFull increases simulation performance and reduces memory utilization.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSimple",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.VmAllocationPolicy;\nimport org.cloudsimplus.allocationpolicies.VmAllocationPolicyFirstFit;\nprivate static final VmAllocationPolicy VM_ALLOCATION_POLICY = new VmAllocationPolicyFirstFit();\nprivate final UtilizationModel um = new UtilizationModelFull();\nnew UtilizationModelFullPerformance();\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nSystem.out.println(\"| Execution time | Simulation time | Max Heap Used | VmAllocationPolicy | Hosts      | VMs        | Cloudlets  | Cloudlet Len | DC Scheduling Interval |\");\nprivate Datacenter createDatacenter() {\n.mapToObj(i -> createHost())\nreturn new DatacenterSimple(simulation, hostList, VM_ALLOCATION_POLICY).setSchedulingInterval(SCHEDULING_INTERVAL);\nprivate Host createHost() {\n.mapToObj(i -> new PeSimple(1000))\nreturn new HostSimple(ramMB, bwMbps, storageMB, peList);\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(1000, VM_PES);\nprivate List<Cloudlet> createCloudlets() {\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES);\ncloudlet.setUtilizationModelCpu(um).setSizes(1024);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

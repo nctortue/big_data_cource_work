@@ -1,0 +1,5 @@
+[
+  {"name": "basic_datacenter", "terms": ["Datacenter", "Host", "Vm", "Cloudlet", "Broker"]},
+  {"name": "vm_allocation_policy", "terms": ["VmAllocationPolicy", "Host", "Vm", "Mips"]},
+  {"name": "cloudlet_scheduler", "terms": ["CloudletScheduler", "Cloudlet", "Vm", "Pe"]}
+]

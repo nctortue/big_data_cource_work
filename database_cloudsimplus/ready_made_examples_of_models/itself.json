@@ -1,0 +1,91 @@
+{
+  "id": "pattern_itself",
+  "doc_title": "itself model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "ManualMigrationExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/migration/ManualMigrationExample1.java",
+      "copied_to": "ready_made_examples_of_models/ManualMigrationExample1.java"
+    }
+  ],
+  "text_for_embedding": "itself model generation pattern. Document type: composition_pattern. pattern_name: itself. goal: Generate a CloudSim Plus model based on itself.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; submit Cloudlet list using broker.submitCloudletList(cloudletList); create CloudletSimple list; submit VM list using broker.submitVmList(vmList); create VmSimple list; create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmAllocationPolicyFirstFit. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.VmAllocationPolicyFirstFit;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigration;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationBestFitStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter0 = createDatacenter();\nbroker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nbroker.submitCloudletList(newCloudletList);\nnew CloudletSimple(CLOUDLET_LENGHT, (int)vm.getPesNumber())\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModel(new UtilizationModelFull());\nbroker.submitVmList(newVmList);\nfinal Vm vm = new VmSimple(VM_MIPS, pes);\n.setRam(VM_RAM).setBw((long)VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(pes, HOST_MIPS));\nfinal var dc = new DatacenterSimple(simulation, hostList, new VmAllocationPolicyFirstFit());\npublic Host createHost(int pesNumber, long mipsByPe) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared())\npeList.add(new PeSimple(mips));",
+  "metadata": {
+    "document_id": "pattern_itself",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "itself",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmAllocationPolicyMigrationBestFitStaticThreshold",
+      "VmSchedulerTimeShared"
+    ],
+    "source_files": [
+      "ManualMigrationExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "itself",
+    "goal": "Generate a CloudSim Plus model based on itself.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmAllocationPolicyMigrationBestFitStaticThreshold",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create CloudletSimple list",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.VmAllocationPolicyFirstFit;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigration;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationAbstract;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationBestFitStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nthis.datacenter0 = createDatacenter();\nbroker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nbroker.submitCloudletList(newCloudletList);\nnew CloudletSimple(CLOUDLET_LENGHT, (int)vm.getPesNumber())\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModel(new UtilizationModelFull());\nbroker.submitVmList(newVmList);\nfinal Vm vm = new VmSimple(VM_MIPS, pes);\n.setRam(VM_RAM).setBw((long)VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(pes, HOST_MIPS));\nfinal var dc = new DatacenterSimple(simulation, hostList, new VmAllocationPolicyFirstFit());\npublic Host createHost(int pesNumber, long mipsByPe) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared())\npeList.add(new PeSimple(mips));",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

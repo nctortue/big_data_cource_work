@@ -1,0 +1,62 @@
+{
+  "id": "config_vm_scheduler_time_shared_example_parameters",
+  "doc_title": "VmSchedulerTimeSharedExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmSchedulerTimeSharedExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/schedulers/VmSchedulerTimeSharedExample.java",
+      "copied_to": "default_parametrs/VmSchedulerTimeSharedExample.java"
+    }
+  ],
+  "text_for_embedding": "VmSchedulerTimeSharedExample default parameters. Document type: configuration_context. config_name: vm_scheduler_time_shared_example_parameters. generation_notes: Use when generating a model similar to VmSchedulerTimeSharedExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOSTS=2; VMS=8; VM_RAM=1000; VM_BW=1000; VM_SIZE=1000; HOST_RAM=VM_RAM * VMS; HOST_BW=VM_BW * VMS; HOST_STORAGE=VM_SIZE * VMS; HOST_PES=2; VM_PES=1; CLOUDLET_PES=VM_PES; HOST_MIPS=1000; VM_MIPS=HOST_MIPS/2; CLOUDLET_LENGTH=HOST_MIPS*10; SCHEDULING_INTERVAL=10",
+  "metadata": {
+    "document_id": "config_vm_scheduler_time_shared_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "vm_scheduler_time_shared_example_parameters"
+    ],
+    "source_files": [
+      "VmSchedulerTimeSharedExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "vm_scheduler_time_shared_example_parameters",
+    "defaults": {
+      "HOSTS": 2,
+      "VMS": 8,
+      "VM_RAM": 1000,
+      "VM_BW": 1000,
+      "VM_SIZE": 1000,
+      "HOST_RAM": "VM_RAM * VMS",
+      "HOST_BW": "VM_BW * VMS",
+      "HOST_STORAGE": "VM_SIZE * VMS",
+      "HOST_PES": 2,
+      "VM_PES": 1,
+      "CLOUDLET_PES": "VM_PES",
+      "HOST_MIPS": 1000,
+      "VM_MIPS": "HOST_MIPS/2",
+      "CLOUDLET_LENGTH": "HOST_MIPS*10",
+      "SCHEDULING_INTERVAL": 10
+    },
+    "generation_notes": [
+      "Use when generating a model similar to VmSchedulerTimeSharedExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

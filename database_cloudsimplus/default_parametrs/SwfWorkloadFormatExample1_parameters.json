@@ -1,0 +1,56 @@
+{
+  "id": "config_swf_workload_format_example1_parameters",
+  "doc_title": "SwfWorkloadFormatExample1 default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "SwfWorkloadFormatExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/traces/SwfWorkloadFormatExample1.java",
+      "copied_to": "default_parametrs/SwfWorkloadFormatExample1.java"
+    }
+  ],
+  "text_for_embedding": "SwfWorkloadFormatExample1 default parameters. Document type: configuration_context. config_name: swf_workload_format_example1_parameters. generation_notes: Use when generating a model similar to SwfWorkloadFormatExample1.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOST_PES=12; VM_MIPS=10000; VM_PES=4; VM_SIZE=2000; VM_RAM=1000; VM_BW=50000; RAM=VM_RAM * 100; BW=VM_BW * 1000; STORAGE=VM_SIZE * 1000",
+  "metadata": {
+    "document_id": "config_swf_workload_format_example1_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "swf_workload_format_example1_parameters"
+    ],
+    "source_files": [
+      "SwfWorkloadFormatExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "swf_workload_format_example1_parameters",
+    "defaults": {
+      "HOST_PES": 12,
+      "VM_MIPS": 10000,
+      "VM_PES": 4,
+      "VM_SIZE": 2000,
+      "VM_RAM": 1000,
+      "VM_BW": 50000,
+      "RAM": "VM_RAM * 100",
+      "BW": "VM_BW * 1000",
+      "STORAGE": "VM_SIZE * 1000"
+    },
+    "generation_notes": [
+      "Use when generating a model similar to SwfWorkloadFormatExample1."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

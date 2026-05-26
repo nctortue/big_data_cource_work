@@ -1,0 +1,55 @@
+{
+  "id": "config_dynamic_creation_of_vms_and_cloudlets_example_parameters",
+  "doc_title": "DynamicCreationOfVmsAndCloudletsExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "DynamicCreationOfVmsAndCloudletsExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/DynamicCreationOfVmsAndCloudletsExample.java",
+      "copied_to": "default_parametrs/DynamicCreationOfVmsAndCloudletsExample.java"
+    }
+  ],
+  "text_for_embedding": "DynamicCreationOfVmsAndCloudletsExample default parameters. Document type: configuration_context. config_name: dynamic_creation_of_vms_and_cloudlets_example_parameters. generation_notes: Use when generating a model similar to DynamicCreationOfVmsAndCloudletsExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: RAM=2048; BW=10000; STORAGE=1000000; MIPS=1000; FILE_SIZE=300; OUTPUT_SIZE=300; CLOUDLET_LENGTH=10000; PES_NUMBER=8",
+  "metadata": {
+    "document_id": "config_dynamic_creation_of_vms_and_cloudlets_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "dynamic_creation_of_vms_and_cloudlets_example_parameters"
+    ],
+    "source_files": [
+      "DynamicCreationOfVmsAndCloudletsExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "dynamic_creation_of_vms_and_cloudlets_example_parameters",
+    "defaults": {
+      "RAM": 2048,
+      "BW": 10000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300,
+      "CLOUDLET_LENGTH": 10000,
+      "PES_NUMBER": 8
+    },
+    "generation_notes": [
+      "Use when generating a model similar to DynamicCreationOfVmsAndCloudletsExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

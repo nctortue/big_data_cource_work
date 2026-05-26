@@ -1,0 +1,88 @@
+{
+  "id": "pattern_google_machine_events_example1",
+  "doc_title": "GoogleMachineEventsExample1 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "GoogleMachineEventsExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/traces/google/GoogleMachineEventsExample1.java",
+      "copied_to": "ready_made_examples_of_models/GoogleMachineEventsExample1.java"
+    }
+  ],
+  "text_for_embedding": "GoogleMachineEventsExample1 model generation pattern. Document type: composition_pattern. pattern_name: google_machine_events_example1. goal: An example showing how to create Hosts from a Google Machine Events Trace using a GoogleMachineEventsTraceReader.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create HostSimple instances; create Host list with PeSimple resources; submit VM list using broker.submitVmList(vmList); create VmSimple list. required_entities: CloudSimPlus; CloudletSchedulerSpaceShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmAllocationPolicySimple. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.VmAllocationPolicySimple;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ncreateDatacenters();\nbroker0 = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList)\nbroker0.submitCloudlet(createCloudlet(vm));\nprivate void createDatacenters() {\nfinal GoogleMachineEventsTraceReader reader = GoogleMachineEventsTraceReader.getInstance(TRACE_FILENAME, this::createHost);\ndatacenters.add(new DatacenterSimple(simulation, new VmAllocationPolicySimple()));\nprivate Host createHost(final MachineEvent event) {\nfinal Host host = new HostSimple(event.getRam(), HOST_BW, HOST_STORAGE, createPesList(event.getCpuCores()));\ncpuCoresList.add(new PeSimple(HOST_MIPS));\nbroker0.submitVmList(list);\nreturn new VmSimple(1000, host.getPesNumber())\n.setRam(host.getRam().getCapacity()).setBw(HOST_BW).setSize(HOST_STORAGE)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nbroker0.submitCloudletList(list);\nfinal var utilization = new UtilizationModelFull();\nreturn new CloudletSimple(CLOUDLET_LENGTH, vm.getPesNumber())\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModel(utilization)",
+  "metadata": {
+    "document_id": "pattern_google_machine_events_example1",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "google_machine_events_example1",
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSimple"
+    ],
+    "source_files": [
+      "GoogleMachineEventsExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "google_machine_events_example1",
+    "goal": "An example showing how to create Hosts from a Google Machine Events Trace using a GoogleMachineEventsTraceReader.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.VmAllocationPolicySimple;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ncreateDatacenters();\nbroker0 = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList)\nbroker0.submitCloudlet(createCloudlet(vm));\nprivate void createDatacenters() {\nfinal GoogleMachineEventsTraceReader reader = GoogleMachineEventsTraceReader.getInstance(TRACE_FILENAME, this::createHost);\ndatacenters.add(new DatacenterSimple(simulation, new VmAllocationPolicySimple()));\nprivate Host createHost(final MachineEvent event) {\nfinal Host host = new HostSimple(event.getRam(), HOST_BW, HOST_STORAGE, createPesList(event.getCpuCores()));\ncpuCoresList.add(new PeSimple(HOST_MIPS));\nbroker0.submitVmList(list);\nreturn new VmSimple(1000, host.getPesNumber())\n.setRam(host.getRam().getCapacity()).setBw(HOST_BW).setSize(HOST_STORAGE)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nbroker0.submitCloudletList(list);\nfinal var utilization = new UtilizationModelFull();\nreturn new CloudletSimple(CLOUDLET_LENGTH, vm.getPesNumber())\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModel(utilization)",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

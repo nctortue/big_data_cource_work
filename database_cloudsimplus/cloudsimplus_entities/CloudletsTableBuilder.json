@@ -1,0 +1,96 @@
+{
+  "id": "entity_cloudlets_table_builder",
+  "doc_title": "CloudletsTableBuilder generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample2.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample2.java"
+    },
+    {
+      "file_name": "NetworkVmExampleAbstract.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmExampleAbstract.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmExampleAbstract.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleSimpleApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleSimpleApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleSimpleApp.java"
+    }
+  ],
+  "text_for_embedding": "CloudletsTableBuilder generation context. Document type: entity_context. entity: CloudletsTableBuilder. purpose_for_generation: Builds a tabular report from Cloudlet execution results.. constructor_patterns: new CloudletsTableBuilder(newCloudletList); new CloudletsTableBuilder(cloudletFinishedList); new CloudletsTableBuilder(broker.getCloudletFinishedList(); new CloudletsTableBuilder(finishedCloudletList); new CloudletsTableBuilder(cloudletFinishedListList); new CloudletsTableBuilder(cloudletList); new CloudletsTableBuilder(broker.getCloudletSubmittedList(); new CloudletsTableBuilder(broker0.getCloudletFinishedList(); new CloudletsTableBuilder(newList). common_methods: build; setTitle; addColumn. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: new CloudletsTableBuilder(newCloudletList)\n.setTitle(\"%s (broker %d)\".formatted(broker.getName(), broker.getId()))\n.build();; new CloudletsTableBuilder(cloudletFinishedList).build();; new CloudletsTableBuilder(broker.getCloudletFinishedList()).build();; new CloudletsTableBuilder(broker.getCloudletFinishedList())\n.setTitle(\"Broker \" + broker)\n.build();; new CloudletsTableBuilder(finishedCloudletList).build();",
+  "metadata": {
+    "document_id": "entity_cloudlets_table_builder",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "CloudletsTableBuilder"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkExample2.java",
+      "NetworkVmExampleAbstract.java",
+      "NetworkVmsExampleSimpleApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "CloudletsTableBuilder",
+    "purpose_for_generation": "Builds a tabular report from Cloudlet execution results.",
+    "constructor_patterns": [
+      "new CloudletsTableBuilder(newCloudletList)",
+      "new CloudletsTableBuilder(cloudletFinishedList)",
+      "new CloudletsTableBuilder(broker.getCloudletFinishedList()",
+      "new CloudletsTableBuilder(finishedCloudletList)",
+      "new CloudletsTableBuilder(cloudletFinishedListList)",
+      "new CloudletsTableBuilder(cloudletList)",
+      "new CloudletsTableBuilder(broker.getCloudletSubmittedList()",
+      "new CloudletsTableBuilder(broker0.getCloudletFinishedList()",
+      "new CloudletsTableBuilder(newList)"
+    ],
+    "common_methods": [
+      "build",
+      "setTitle",
+      "addColumn"
+    ],
+    "created_before": [
+      "result output after simulation.start()"
+    ],
+    "usually_used_with": [
+      "CloudletSimple",
+      "DatacenterBrokerSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "new CloudletsTableBuilder(newCloudletList)\n.setTitle(\"%s (broker %d)\".formatted(broker.getName(), broker.getId()))\n.build();",
+      "new CloudletsTableBuilder(cloudletFinishedList).build();",
+      "new CloudletsTableBuilder(broker.getCloudletFinishedList()).build();",
+      "new CloudletsTableBuilder(broker.getCloudletFinishedList())\n.setTitle(\"Broker \" + broker)\n.build();",
+      "new CloudletsTableBuilder(finishedCloudletList).build();",
+      "new CloudletsTableBuilder(cloudletFinishedListList).build();",
+      "new CloudletsTableBuilder(broker.getCloudletFinishedList())\n.setTitle(broker.getName())\n.build();",
+      "new CloudletsTableBuilder(cloudletFinishedList)\n.addColumn(new TextTableColumn(\"   DC   \", \"TimeZone\"), this::getDatacenterTimeZone, 3)\n.addColumn(new TextTableColumn(\"VM Expected\", \" TimeZone \"), this::getVmTimeZone, 8)\n.build();"
+    ]
+  },
+  "entity": "CloudletsTableBuilder"
+}

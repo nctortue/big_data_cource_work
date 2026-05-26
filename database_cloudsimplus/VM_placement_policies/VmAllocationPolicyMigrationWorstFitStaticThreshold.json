@@ -1,0 +1,52 @@
+{
+  "id": "policy_vm_allocation_policy_migration_worst_fit_static_threshold",
+  "doc_title": "VmAllocationPolicyMigrationWorstFitStaticThreshold generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "allocation_policy_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/sla/VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "copied_to": "VM_placement_policies/VmMigrationWhenCpuMetricIsViolatedExample.java"
+    }
+  ],
+  "text_for_embedding": "VmAllocationPolicyMigrationWorstFitStaticThreshold generation context. Document type: allocation_policy_context. entity: VmAllocationPolicyMigrationWorstFitStaticThreshold. generation_use_case: Use for migration or consolidation models based on utilization thresholds.. applies_to: DatacenterSimple. code_pattern: new DatacenterSimple(simulation, hostList, new VmAllocationPolicyMigrationWorstFitStaticThreshold(vmSelectionPolicy, utilizationThreshold)). generation_notes: Assign VM allocation policies to DatacenterSimple.; Do not manually place VMs on Hosts when the requested model should use allocation policies.; Use the policy only when the requested placement behavior matches its purpose.. guardrails: Pass the allocation policy to the DatacenterSimple constructor.; Do not assign VmAllocationPolicy objects to HostSimple or VmSimple.; Use migration policies only when the model includes migration or utilization-threshold behavior.",
+  "metadata": {
+    "document_id": "policy_vm_allocation_policy_migration_worst_fit_static_threshold",
+    "internal_doc_type": "allocation_policy_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "allocation_policy_context",
+      "VmAllocationPolicyMigrationWorstFitStaticThreshold",
+      "DatacenterSimple"
+    ],
+    "source_files": [
+      "VmMigrationWhenCpuMetricIsViolatedExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "VmAllocationPolicyMigrationWorstFitStaticThreshold",
+    "applies_to": "DatacenterSimple",
+    "generation_use_case": "Use for migration or consolidation models based on utilization thresholds.",
+    "code_pattern": "new DatacenterSimple(simulation, hostList, new VmAllocationPolicyMigrationWorstFitStaticThreshold(vmSelectionPolicy, utilizationThreshold))",
+    "generation_notes": [
+      "Assign VM allocation policies to DatacenterSimple.",
+      "Do not manually place VMs on Hosts when the requested model should use allocation policies.",
+      "Use the policy only when the requested placement behavior matches its purpose."
+    ],
+    "guardrails": [
+      "Pass the allocation policy to the DatacenterSimple constructor.",
+      "Do not assign VmAllocationPolicy objects to HostSimple or VmSimple.",
+      "Use migration policies only when the model includes migration or utilization-threshold behavior."
+    ]
+  }
+}

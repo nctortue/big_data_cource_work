@@ -1,0 +1,90 @@
+{
+  "id": "scheduler_cloudlet_scheduler_space_shared",
+  "doc_title": "CloudletSchedulerSpaceShared generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "scheduler_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "CloudletListenersExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/listeners/CloudletListenersExample1.java",
+      "copied_to": "planners/CloudletListenersExample1.java"
+    },
+    {
+      "file_name": "CloudletListenersExample2_ResourceUsageAlongTime.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/listeners/CloudletListenersExample2_ResourceUsageAlongTime.java",
+      "copied_to": "planners/CloudletListenersExample2_ResourceUsageAlongTime.java"
+    },
+    {
+      "file_name": "CloudletSchedulerSpaceSharedExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/schedulers/CloudletSchedulerSpaceSharedExample1.java",
+      "copied_to": "planners/CloudletSchedulerSpaceSharedExample1.java"
+    },
+    {
+      "file_name": "DynamicCreationOfVmsAndCloudletsExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/DynamicCreationOfVmsAndCloudletsExample.java",
+      "copied_to": "planners/DynamicCreationOfVmsAndCloudletsExample.java"
+    },
+    {
+      "file_name": "TwoCloudletsAndOneSpaceSharedVmExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/schedulers/TwoCloudletsAndOneSpaceSharedVmExample.java",
+      "copied_to": "planners/TwoCloudletsAndOneSpaceSharedVmExample.java"
+    },
+    {
+      "file_name": "VmListenersExample3_DynamicVmCreation.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/listeners/VmListenersExample3_DynamicVmCreation.java",
+      "copied_to": "planners/VmListenersExample3_DynamicVmCreation.java"
+    }
+  ],
+  "text_for_embedding": "CloudletSchedulerSpaceShared generation context. Document type: scheduler_context. entity: CloudletSchedulerSpaceShared. generation_use_case: Use when Cloudlets should run sequentially or exclusively on VM PEs.. applies_to: VmSimple. code_pattern: vm.setCloudletScheduler(new CloudletSchedulerSpaceShared());. generation_notes: CloudletScheduler is assigned to a VM.; Do not confuse CloudletScheduler with VmScheduler.; Use explicit scheduler assignment only when scheduling behavior matters.. guardrails: Assign CloudletScheduler implementations only to VmSimple instances.; Assign VmScheduler implementations only to HostSimple instances.; Do not use scheduler classes as VM allocation policies.",
+  "metadata": {
+    "document_id": "scheduler_cloudlet_scheduler_space_shared",
+    "internal_doc_type": "scheduler_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "scheduler_context",
+      "CloudletSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "CloudletListenersExample1.java",
+      "CloudletListenersExample2_ResourceUsageAlongTime.java",
+      "CloudletSchedulerSpaceSharedExample1.java",
+      "DynamicCreationOfVmsAndCloudletsExample.java",
+      "TwoCloudletsAndOneSpaceSharedVmExample.java",
+      "VmListenersExample3_DynamicVmCreation.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "CloudletSchedulerSpaceShared",
+    "applies_to": "VmSimple",
+    "generation_use_case": "Use when Cloudlets should run sequentially or exclusively on VM PEs.",
+    "code_pattern": "vm.setCloudletScheduler(new CloudletSchedulerSpaceShared());",
+    "alternatives": [
+      "CloudletScheduler",
+      "CloudletSchedulerAbstract",
+      "CloudletSchedulerCompletelyFair",
+      "CloudletSchedulerSpaceSharedExample1",
+      "CloudletSchedulerTimeShared",
+      "CloudletSchedulerTimeSharedExample1"
+    ],
+    "generation_notes": [
+      "CloudletScheduler is assigned to a VM.",
+      "Do not confuse CloudletScheduler with VmScheduler.",
+      "Use explicit scheduler assignment only when scheduling behavior matters."
+    ],
+    "guardrails": [
+      "Assign CloudletScheduler implementations only to VmSimple instances.",
+      "Assign VmScheduler implementations only to HostSimple instances.",
+      "Do not use scheduler classes as VM allocation policies."
+    ]
+  }
+}

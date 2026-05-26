@@ -1,0 +1,115 @@
+{
+  "id": "entity_vm_simple",
+  "doc_title": "VmSimple generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample2.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample2.java"
+    },
+    {
+      "file_name": "NetworkExample3.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample3.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample3.java"
+    },
+    {
+      "file_name": "NetworkExample4.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample4.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample4.java"
+    }
+  ],
+  "text_for_embedding": "VmSimple generation context. Document type: entity_context. entity: VmSimple. purpose_for_generation: Represents a virtual machine where Cloudlets are executed.. constructor_patterns: new VmSimple(mips, VM_PES); new VmSimple(id, 1000, 2); new VmSimple(id, 1000, VM_PES); new VmSimple(id, VM_MIPS, VM_PES); new VmSimple(HOST_MIPS, VM_PES); new VmSimple(lastVmId++, 1000, VM_PES); new VmSimple(1000, i+1); new VmSimple(createdVms++, mips, pesNumber); new VmSimple(id, mips, pesNumber); new VmSimple(1000, VM_PES). common_methods: setRam; setBw; setSize; setCloudletScheduler; setSubmissionDelay; setDescription; getPesNumber; getMips; getStartTime; getFinishTime. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: final Vm vm1 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());; final Vm vm1 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size);; final Vm vm2 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size);; return new VmSimple(id, 1000, 2)\n.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());; final Vm vm = new VmSimple(id, 1000, VM_PES)\n.setRam(VM_RAM).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());",
+  "metadata": {
+    "document_id": "entity_vm_simple",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "VmSimple"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkExample2.java",
+      "NetworkExample3.java",
+      "NetworkExample4.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "VmSimple",
+    "purpose_for_generation": "Represents a virtual machine where Cloudlets are executed.",
+    "constructor_patterns": [
+      "new VmSimple(mips, VM_PES)",
+      "new VmSimple(id, 1000, 2)",
+      "new VmSimple(id, 1000, VM_PES)",
+      "new VmSimple(id, VM_MIPS, VM_PES)",
+      "new VmSimple(HOST_MIPS, VM_PES)",
+      "new VmSimple(lastVmId++, 1000, VM_PES)",
+      "new VmSimple(1000, i+1)",
+      "new VmSimple(createdVms++, mips, pesNumber)",
+      "new VmSimple(id, mips, pesNumber)",
+      "new VmSimple(1000, VM_PES)",
+      "new VmSimple(this.vmList.size()",
+      "new VmSimple(i, VM_MIPS, VM_PES)",
+      "new VmSimple(i, 1000, VM_PES)",
+      "new VmSimple(id, HOST_MIPS, VM_PES)",
+      "new VmSimple(mips, VM_PES_NUMBER)",
+      "new VmSimple(id, mips, VM_PES_NUMBER)"
+    ],
+    "common_methods": [
+      "setRam",
+      "setBw",
+      "setSize",
+      "setCloudletScheduler",
+      "setSubmissionDelay",
+      "setDescription",
+      "getPesNumber",
+      "getMips",
+      "getStartTime",
+      "getFinishTime",
+      "getTotalExecutionTime",
+      "getHost",
+      "getBroker"
+    ],
+    "created_before": [
+      "broker.submitVmList(vmList)",
+      "simulation.start()"
+    ],
+    "usually_used_with": [
+      "CloudletSimple",
+      "DatacenterBrokerSimple",
+      "CloudletScheduler*"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "final Vm vm1 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());",
+      "final Vm vm1 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size);",
+      "final Vm vm2 = new VmSimple(mips, VM_PES)\n.setRam(ram).setBw(bw).setSize(size);",
+      "return new VmSimple(id, 1000, 2)\n.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());",
+      "final Vm vm = new VmSimple(id, 1000, VM_PES)\n.setRam(VM_RAM).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());",
+      "return new VmSimple(id, VM_MIPS, VM_PES).setRam(VM_RAM).setBw(1000).setSize(10000);",
+      "return new VmSimple(id, VM_MIPS, VM_PES)\n.setRam(VM_RAM).setBw(1000).setSize(10000);",
+      "final var vm = new VmSimple(HOST_MIPS, VM_PES);"
+    ]
+  },
+  "entity": "VmSimple"
+}

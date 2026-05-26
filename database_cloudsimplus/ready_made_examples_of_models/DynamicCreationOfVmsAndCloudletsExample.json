@@ -1,0 +1,88 @@
+{
+  "id": "pattern_dynamic_creation_of_vms_and_cloudlets_example",
+  "doc_title": "DynamicCreationOfVmsAndCloudletsExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "DynamicCreationOfVmsAndCloudletsExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/DynamicCreationOfVmsAndCloudletsExample.java",
+      "copied_to": "ready_made_examples_of_models/DynamicCreationOfVmsAndCloudletsExample.java"
+    }
+  ],
+  "text_for_embedding": "DynamicCreationOfVmsAndCloudletsExample model generation pattern. Document type: composition_pattern. pattern_name: dynamic_creation_of_vms_and_cloudlets_example. goal: An example showing how to dynamically create VMs and Cloudlets during simulation executing using the exclusive CloudSim Plus DatacenterBroker implementations and Listener features.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerSpaceShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmSchedulerTimeShared. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nprivate int createVmsNumber = 0;\nthis.simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nbroker0.submitVmList(newVmList);\nbroker0.submitCloudletList(newCloudletList);\nprivate DatacenterSimple createDatacenter() {\nfinal var host = createHost();\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());\nreturn new VmSimple(createVmsNumber++, mips, pesNumber)\n.setRam(ram)\n.setBw(bw)\n.setSize(storage)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nfinal var utilization = new UtilizationModelFull();\nreturn new CloudletSimple(createdCloudletsNumber++, length, numberOfCpuCores)\n.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModel(utilization)",
+  "metadata": {
+    "document_id": "pattern_dynamic_creation_of_vms_and_cloudlets_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "dynamic_creation_of_vms_and_cloudlets_example",
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "DynamicCreationOfVmsAndCloudletsExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "dynamic_creation_of_vms_and_cloudlets_example",
+    "goal": "An example showing how to dynamically create VMs and Cloudlets during simulation executing using the exclusive CloudSim Plus DatacenterBroker implementations and Listener features.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nprivate int createVmsNumber = 0;\nthis.simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nbroker0.submitVmList(newVmList);\nbroker0.submitCloudletList(newCloudletList);\nprivate DatacenterSimple createDatacenter() {\nfinal var host = createHost();\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());\nreturn new VmSimple(createVmsNumber++, mips, pesNumber)\n.setRam(ram)\n.setBw(bw)\n.setSize(storage)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nfinal var utilization = new UtilizationModelFull();\nreturn new CloudletSimple(createdCloudletsNumber++, length, numberOfCpuCores)\n.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModel(utilization)",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

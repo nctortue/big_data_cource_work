@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-05-26T16:01:03.683201+00:00",
+  "project_root": "/opt/airflow",
+  "candidate_folders": [
+    {
+      "path": "data",
+      "supported_files": 3,
+      "total_files": 3
+    },
+    {
+      "path": "logs",
+      "supported_files": 0,
+      "total_files": 10
+    },
+    {
+      "path": "database_cloudsimplus",
+      "supported_files": 735,
+      "total_files": 735
+    }
+  ],
+  "selected_data_folder": "database_cloudsimplus",
+  "total_files": 735,
+  "directories": [
+    "database_cloudsimplus/cloudsimplus_entities",
+    "database_cloudsimplus/default_parametrs",
+    "database_cloudsimplus/model_assembly_order",
+    "database_cloudsimplus/planners",
+    "database_cloudsimplus/ready_made_examples_of_models",
+    "database_cloudsimplus/VM_placement_policies"
+  ],
+  "nested_directories_count": 6,
+  "extensions": {
+    ".java": 414,
+    ".json": 319,
+    ".md": 1,
+    ".py": 1
+  },
+  "supported_extensions": [
+    ".csv",
+    ".java",
+    ".json",
+    ".jsonl",
+    ".md",
+    ".py",
+    ".txt",
+    ".xml",
+    ".yaml",
+    ".yml"
+  ],
+  "field_examples": {
+    ".json": [
+      "content",
+      "content.alternatives",
+      "content.applies_to",
+      "content.code_pattern",
+      "content.code_patterns",
+      "content.code_template",
+      "content.common_methods",
+      "content.config_name",
+      "content.construction_order",
+      "content.constructor_patterns",
+      "content.created_before",
+      "content.defaults",
+      "content.defaults.BASE_HOST_BW",
+      "content.defaults.BASE_HOST_RAM",
+      "content.defaults.BASE_HOST_STORAGE",
+      "content.defaults.BW",
+      "content.defaults.CLOUDLETS",
+      "content.defaults.CLOUDLETS_BY_APP",
+      "content.defaults.CLOUDLETS_BY_BROKER",
+      "content.defaults.CLOUDLETS_BY_VM",
+      "content.defaults.CLOUDLETS_CREATION_INTERVAL",
+      "content.defaults.CLOUDLETS_INITIAL_LENGTH",
+      "content.defaults.CLOUDLETS_NUMBER",
+      "content.defaults.CLOUDLETS_PER_VM",
+      "content.defaults.CLOUDLETS_TO_CREATE",
+      "content.defaults.CLOUDLET_FILE_SIZE",
+      "content.defaults.CLOUDLET_LENGTH",
+      "content.defaults.CLOUDLET_LENGTH_LONG",
+      "content.defaults.CLOUDLET_LENGTH_SHORT",
+      "content.defaults.CLOUDLET_OUTPUT_SIZE"
+    ]
+  },
+  "documents_extracted": 735,
+  "skipped_files_count": 0,
+  "skipped_files": [],
+  "empty_files": [],
+  "duplicate_content_estimate": 324,
+  "raw_documents_output": "/opt/airflow/data/generated/rag_documents.jsonl"
+}

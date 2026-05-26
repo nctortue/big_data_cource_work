@@ -1,0 +1,92 @@
+{
+  "id": "pattern_migration_example1",
+  "doc_title": "MigrationExample1 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "MigrationExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/migration/MigrationExample1.java",
+      "copied_to": "ready_made_examples_of_models/MigrationExample1.java"
+    }
+  ],
+  "text_for_embedding": "MigrationExample1 model generation pattern. Document type: composition_pattern. pattern_name: migration_example1. goal: An example showing how to create 1 Datacenter having: 5 hosts with increasing number of PEs (starting at 4 PEs for the 1st host); 3 VMs with 2 PEs each one; and 1 cloudlet by VM, each one having the same number of PEs from its VM.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; submit Cloudlet list using broker.submitCloudletList(cloudletList); create CloudletSimple list; submit VM list using broker.submitVmList(vmList); create VmSimple list; create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationBestFitStaticThreshold;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nprivate VmAllocationPolicyMigrationStaticThreshold allocationPolicy;\nsimulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nbroker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\ncloudlet.setUtilizationModelCpu(createCpuUtilizationModel(0.2, 1));\nbroker.submitCloudletList(newCloudletList);\nfinal var utilizationModelFull = new UtilizationModelFull();\nnew CloudletSimple(CLOUDLET_LENGTH, (int)vm.getPesNumber())\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModelRam(utilizationModelFull)\n.setUtilizationModelBw(utilizationModelFull)\n.setUtilizationModelCpu(cpuUtilizationModel);\nbroker.submitVmList(newVmList);\nfinal var vm = new VmSimple(VM_MIPS, pes);\n.setRam(VM_RAM).setBw((long)VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\num = new UtilizationModelDynamic(initialCpuUsagePercent)\nelse um = new UtilizationModelDynamic(initialCpuUsagePercent);\nprivate Datacenter createDatacenter() {\nthis.hostList = createHosts();\nnew VmAllocationPolicyMigrationBestFitStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, allocationPolicy);\nprivate List<Host> createHosts() {\nhostList.add(createHost(pes, ram));\npublic Host createHost(final int pesNumber, final long ram) {\nfinal var host = new HostSimple(ram, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared())\npeList.add(new PeSimple(HOST_MIPS));",
+  "metadata": {
+    "document_id": "pattern_migration_example1",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "migration_example1",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicyMigrationBestFitStaticThreshold",
+      "VmAllocationPolicyMigrationStaticThreshold"
+    ],
+    "source_files": [
+      "MigrationExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "migration_example1",
+    "goal": "An example showing how to create 1 Datacenter having: 5 hosts with increasing number of PEs (starting at 4 PEs for the 1st host); 3 VMs with 2 PEs each one; and 1 cloudlet by VM, each one having the same number of PEs from its VM.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicyMigrationBestFitStaticThreshold",
+      "VmAllocationPolicyMigrationStaticThreshold",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create CloudletSimple list",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationBestFitStaticThreshold;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nprivate VmAllocationPolicyMigrationStaticThreshold allocationPolicy;\nsimulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nbroker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\ncloudlet.setUtilizationModelCpu(createCpuUtilizationModel(0.2, 1));\nbroker.submitCloudletList(newCloudletList);\nfinal var utilizationModelFull = new UtilizationModelFull();\nnew CloudletSimple(CLOUDLET_LENGTH, (int)vm.getPesNumber())\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModelRam(utilizationModelFull)\n.setUtilizationModelBw(utilizationModelFull)\n.setUtilizationModelCpu(cpuUtilizationModel);\nbroker.submitVmList(newVmList);\nfinal var vm = new VmSimple(VM_MIPS, pes);\n.setRam(VM_RAM).setBw((long)VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\num = new UtilizationModelDynamic(initialCpuUsagePercent)\nelse um = new UtilizationModelDynamic(initialCpuUsagePercent);\nprivate Datacenter createDatacenter() {\nthis.hostList = createHosts();\nnew VmAllocationPolicyMigrationBestFitStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, allocationPolicy);\nprivate List<Host> createHosts() {\nhostList.add(createHost(pes, ram));\npublic Host createHost(final int pesNumber, final long ram) {\nfinal var host = new HostSimple(ram, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared())\npeList.add(new PeSimple(HOST_MIPS));",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

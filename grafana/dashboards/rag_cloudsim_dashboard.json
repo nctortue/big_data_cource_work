@@ -1,0 +1,52 @@
+{
+  "uid": "rag-cloudsim-dashboard",
+  "title": "RAG CloudSim Plus Pipeline",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "panels": [
+    {
+      "type": "stat",
+      "title": "raw_documents",
+      "gridPos": {"x": 0, "y": 0, "w": 4, "h": 4},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT count() AS value FROM rag.raw_documents", "format": 1}]
+    },
+    {
+      "type": "stat",
+      "title": "rag_chunks",
+      "gridPos": {"x": 4, "y": 0, "w": 4, "h": 4},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT count() AS value FROM rag.rag_chunks", "format": 1}]
+    },
+    {
+      "type": "stat",
+      "title": "Avg quality_score",
+      "gridPos": {"x": 8, "y": 0, "w": 4, "h": 4},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT avg(quality_score) AS value FROM rag.rag_chunks", "format": 1}]
+    },
+    {
+      "type": "stat",
+      "title": "RAG-ready %",
+      "gridPos": {"x": 12, "y": 0, "w": 4, "h": 4},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT 100 * avg(rag_ready) AS value FROM rag.document_metrics", "format": 1}]
+    },
+    {
+      "type": "barchart",
+      "title": "Documents by source_type",
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT source_type, count() AS docs FROM rag.raw_documents GROUP BY source_type ORDER BY docs DESC", "format": 1}]
+    },
+    {
+      "type": "histogram",
+      "title": "Chunk quality distribution",
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT quality_score FROM rag.rag_chunks", "format": 1}]
+    },
+    {
+      "type": "table",
+      "title": "Latest ML results",
+      "gridPos": {"x": 0, "y": 12, "w": 24, "h": 7},
+      "targets": [{"datasource": {"uid": "clickhouse-rag"}, "rawSql": "SELECT created_at, model_name, target_metric, coef_tokens_count, coef_symbols_count, coef_contains_java_code, coef_cloudsim_terms_count, intercept, r2_score FROM rag.ml_results ORDER BY created_at DESC LIMIT 10", "format": 1}]
+    }
+  ]
+}

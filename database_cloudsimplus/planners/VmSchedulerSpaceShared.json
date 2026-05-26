@@ -1,0 +1,85 @@
+{
+  "id": "scheduler_vm_scheduler_space_shared",
+  "doc_title": "VmSchedulerSpaceShared generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "scheduler_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "BasicFirstExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/BasicFirstExample.java",
+      "copied_to": "planners/BasicFirstExample.java"
+    },
+    {
+      "file_name": "BrokerTargetDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/BrokerTargetDatacenterExample.java",
+      "copied_to": "planners/BrokerTargetDatacenterExample.java"
+    },
+    {
+      "file_name": "CloudletsTableBuilderFormattingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/CloudletsTableBuilderFormattingExample.java",
+      "copied_to": "planners/CloudletsTableBuilderFormattingExample.java"
+    },
+    {
+      "file_name": "DatacenterBrokerBatchVmCreationRequestExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterBrokerBatchVmCreationRequestExample.java",
+      "copied_to": "planners/DatacenterBrokerBatchVmCreationRequestExample.java"
+    },
+    {
+      "file_name": "DatacenterSelectionByTimeZoneExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterSelectionByTimeZoneExample.java",
+      "copied_to": "planners/DatacenterSelectionByTimeZoneExample.java"
+    },
+    {
+      "file_name": "SelectNextDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/SelectNextDatacenterExample.java",
+      "copied_to": "planners/SelectNextDatacenterExample.java"
+    }
+  ],
+  "text_for_embedding": "VmSchedulerSpaceShared generation context. Document type: scheduler_context. entity: VmSchedulerSpaceShared. generation_use_case: Use when VMs should receive exclusive Host processing elements.. applies_to: HostSimple. code_pattern: host.setVmScheduler(new VmSchedulerSpaceShared());. generation_notes: VmScheduler is assigned to a Host.; Do not confuse CloudletScheduler with VmScheduler.; Use explicit scheduler assignment only when scheduling behavior matters.. guardrails: Assign CloudletScheduler implementations only to VmSimple instances.; Assign VmScheduler implementations only to HostSimple instances.; Do not use scheduler classes as VM allocation policies.",
+  "metadata": {
+    "document_id": "scheduler_vm_scheduler_space_shared",
+    "internal_doc_type": "scheduler_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "scheduler_context",
+      "VmSchedulerSpaceShared",
+      "HostSimple"
+    ],
+    "source_files": [
+      "BasicFirstExample.java",
+      "BrokerTargetDatacenterExample.java",
+      "CloudletsTableBuilderFormattingExample.java",
+      "DatacenterBrokerBatchVmCreationRequestExample.java",
+      "DatacenterSelectionByTimeZoneExample.java",
+      "SelectNextDatacenterExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "VmSchedulerSpaceShared",
+    "applies_to": "HostSimple",
+    "generation_use_case": "Use when VMs should receive exclusive Host processing elements.",
+    "code_pattern": "host.setVmScheduler(new VmSchedulerSpaceShared());",
+    "alternatives": [
+      "VmSchedulerTimeShared"
+    ],
+    "generation_notes": [
+      "VmScheduler is assigned to a Host.",
+      "Do not confuse CloudletScheduler with VmScheduler.",
+      "Use explicit scheduler assignment only when scheduling behavior matters."
+    ],
+    "guardrails": [
+      "Assign CloudletScheduler implementations only to VmSimple instances.",
+      "Assign VmScheduler implementations only to HostSimple instances.",
+      "Do not use scheduler classes as VM allocation policies."
+    ]
+  }
+}

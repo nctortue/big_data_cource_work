@@ -1,0 +1,96 @@
+{
+  "id": "entity_cloud_sim_plus",
+  "doc_title": "CloudSimPlus generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample2.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample2.java"
+    },
+    {
+      "file_name": "NetworkVmExampleAbstract.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmExampleAbstract.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmExampleAbstract.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleSimpleApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleSimpleApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleSimpleApp.java"
+    }
+  ],
+  "text_for_embedding": "CloudSimPlus generation context. Document type: entity_context. entity: CloudSimPlus. purpose_for_generation: Root simulation object that initializes and runs a CloudSim Plus discrete-event simulation.. constructor_patterns: new CloudSimPlus(); new CloudSimPlus(MIN_TIME_BETWEEN_EVENTS). common_methods: start; clock; terminateAt; terminate; pause; resume; isRunning; addOnClockTickListener. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: simulation = new CloudSimPlus();; final var simulation0 = new CloudSimPlus();; final var simulation1 = new CloudSimPlus();; final var simulation2 = new CloudSimPlus();; this.simulation = new CloudSimPlus();",
+  "metadata": {
+    "document_id": "entity_cloud_sim_plus",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "CloudSimPlus"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkExample2.java",
+      "NetworkVmExampleAbstract.java",
+      "NetworkVmsExampleSimpleApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "CloudSimPlus",
+    "purpose_for_generation": "Root simulation object that initializes and runs a CloudSim Plus discrete-event simulation.",
+    "constructor_patterns": [
+      "new CloudSimPlus()",
+      "new CloudSimPlus(MIN_TIME_BETWEEN_EVENTS)"
+    ],
+    "common_methods": [
+      "start",
+      "clock",
+      "terminateAt",
+      "terminate",
+      "pause",
+      "resume",
+      "isRunning",
+      "addOnClockTickListener"
+    ],
+    "created_before": [
+      "DatacenterSimple creation",
+      "DatacenterBrokerSimple creation",
+      "simulation.start()"
+    ],
+    "usually_used_with": [
+      "DatacenterSimple",
+      "DatacenterBrokerSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "simulation = new CloudSimPlus();",
+      "final var simulation0 = new CloudSimPlus();",
+      "final var simulation1 = new CloudSimPlus();",
+      "final var simulation2 = new CloudSimPlus();",
+      "this.simulation = new CloudSimPlus();",
+      "simulation = new CloudSimPlus(MIN_TIME_BETWEEN_EVENTS);",
+      "final var simulation = new CloudSimPlus();",
+      "private static Datacenter createDatacenter(CloudSimPlus simulation) {\nfinal var hostList = new ArrayList<Host>(HOSTS);"
+    ]
+  },
+  "entity": "CloudSimPlus"
+}

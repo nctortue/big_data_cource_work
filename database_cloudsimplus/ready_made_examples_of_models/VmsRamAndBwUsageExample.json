@@ -1,0 +1,90 @@
+{
+  "id": "pattern_vms_ram_and_bw_usage_example",
+  "doc_title": "VmsRamAndBwUsageExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmsRamAndBwUsageExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/resourceusage/VmsRamAndBwUsageExample.java",
+      "copied_to": "ready_made_examples_of_models/VmsRamAndBwUsageExample.java"
+    }
+  ],
+  "text_for_embedding": "VmsRamAndBwUsageExample model generation pattern. Document type: composition_pattern. pattern_name: vms_ram_and_bw_usage_example. goal: Shows how to use the onClockTick Listener to keep track os simulation clock and store VM's RAM and BW utilization along the time.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nprivate Datacenter createDatacenter() {\nfinal var host = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared());\nprivate List<Vm> createVms() {\nreturn new VmSimple(1000, pes)\n.setRam(1000).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate List<Cloudlet> createCloudlets() {\nfinal var ramUtilizationModel = new UtilizationModelDynamic(0.2);\nfinal var bwUtilizationModel = new UtilizationModelDynamic(0.1);\nreturn new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES)\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelRam(ramUtilizationModel)\n.setUtilizationModelBw(bwUtilizationModel);",
+  "metadata": {
+    "document_id": "pattern_vms_ram_and_bw_usage_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "vms_ram_and_bw_usage_example",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "VmsRamAndBwUsageExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "vms_ram_and_bw_usage_example",
+    "goal": "Shows how to use the onClockTick Listener to keep track os simulation clock and store VM's RAM and BW utilization along the time.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nprivate Datacenter createDatacenter() {\nfinal var host = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared());\nprivate List<Vm> createVms() {\nreturn new VmSimple(1000, pes)\n.setRam(1000).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate List<Cloudlet> createCloudlets() {\nfinal var ramUtilizationModel = new UtilizationModelDynamic(0.2);\nfinal var bwUtilizationModel = new UtilizationModelDynamic(0.1);\nreturn new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES)\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelRam(ramUtilizationModel)\n.setUtilizationModelBw(bwUtilizationModel);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

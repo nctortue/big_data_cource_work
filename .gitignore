@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.venv/
+venv/
+
+# Local generated artifacts
+output/*.jsonl
+output/*.png
+output/*.tmp
+
+# Keep reports and analysis summaries
+!output/*.pdf
+!output/data_folder_analysis.json
+!output/data_folder_analysis.md
+
+# Docker / IDE noise
+.idea/
+.vscode/
+.DS_Store
+

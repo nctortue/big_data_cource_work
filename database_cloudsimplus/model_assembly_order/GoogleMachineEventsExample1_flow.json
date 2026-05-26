@@ -1,0 +1,81 @@
+{
+  "id": "flow_google_machine_events_example1",
+  "doc_title": "GoogleMachineEventsExample1 model assembly order",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "generation_flow",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "GoogleMachineEventsExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/traces/google/GoogleMachineEventsExample1.java",
+      "copied_to": "model_assembly_order/GoogleMachineEventsExample1.java"
+    }
+  ],
+  "text_for_embedding": "GoogleMachineEventsExample1 model assembly order. Document type: generation_flow. flow_name: google_machine_events_example1_flow. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create HostSimple instances; create Host list with PeSimple resources; submit VM list using broker.submitVmList(vmList); create VmSimple list. required_entities: CloudSimPlus; CloudletSchedulerSpaceShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmAllocationPolicySimple. guardrails: Preserve the dependency order from the source example.; Submit VMs and Cloudlets through a broker.; Extract results after the simulation finishes unless the model is explicitly event-driven.",
+  "metadata": {
+    "document_id": "flow_google_machine_events_example1",
+    "internal_doc_type": "generation_flow",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "generation_flow",
+      "google_machine_events_example1_flow",
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSimple"
+    ],
+    "source_files": [
+      "GoogleMachineEventsExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "flow_name": "google_machine_events_example1_flow",
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create CloudletSimple list"
+    ],
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSimple"
+    ],
+    "guardrails": [
+      "Preserve the dependency order from the source example.",
+      "Submit VMs and Cloudlets through a broker.",
+      "Extract results after the simulation finishes unless the model is explicitly event-driven."
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "pattern_vm_group_placement_example1",
+  "doc_title": "VmGroupPlacementExample1 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmGroupPlacementExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/VmGroupPlacementExample1.java",
+      "copied_to": "ready_made_examples_of_models/VmGroupPlacementExample1.java"
+    }
+  ],
+  "text_for_embedding": "VmGroupPlacementExample1 model generation pattern. Document type: composition_pattern. pattern_name: vm_group_placement_example1. goal: An example showing how to submit groups of VMs to a broker to try placing all VMs belonging to a group into the same Host.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\ncreateCloudlets(group);\nbroker0.submitVmList(vmGroupList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList)\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(i, i);\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost(final long id, final int pes) {\npeList.add(new PeSimple(HOST_MIPS));\nfinal Host host = new HostSimple(ram, bw, storage, peList);\nvmGroupList.add(new VmGroup(createVms()));\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(HOST_MIPS, VM_PES);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_STORAGE);\nprivate void createCloudlets(final VmGroup group) {\nfinal var utilizationModelRamBw = new UtilizationModelDynamic(0.1);\nfinal var utilizationModelCpu = new UtilizationModelFull();\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, VM_PES);\ncloudlet.setSizes(1024)\n.setUtilizationModelCpu(utilizationModelCpu)\n.setUtilizationModelRam(utilizationModelRamBw)\n.setUtilizationModelBw(utilizationModelRamBw)",
+  "metadata": {
+    "document_id": "pattern_vm_group_placement_example1",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "vm_group_placement_example1",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSchedulerSpaceShared"
+    ],
+    "source_files": [
+      "VmGroupPlacementExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "vm_group_placement_example1",
+    "goal": "An example showing how to submit groups of VMs to a broker to try placing all VMs belonging to a group into the same Host.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\ncreateCloudlets(group);\nbroker0.submitVmList(vmGroupList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList)\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(i, i);\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost(final long id, final int pes) {\npeList.add(new PeSimple(HOST_MIPS));\nfinal Host host = new HostSimple(ram, bw, storage, peList);\nvmGroupList.add(new VmGroup(createVms()));\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(HOST_MIPS, VM_PES);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_STORAGE);\nprivate void createCloudlets(final VmGroup group) {\nfinal var utilizationModelRamBw = new UtilizationModelDynamic(0.1);\nfinal var utilizationModelCpu = new UtilizationModelFull();\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, VM_PES);\ncloudlet.setSizes(1024)\n.setUtilizationModelCpu(utilizationModelCpu)\n.setUtilizationModelRam(utilizationModelRamBw)\n.setUtilizationModelBw(utilizationModelRamBw)",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

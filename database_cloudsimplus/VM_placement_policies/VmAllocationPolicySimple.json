@@ -1,0 +1,94 @@
+{
+  "id": "policy_vm_allocation_policy_simple",
+  "doc_title": "VmAllocationPolicySimple generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "allocation_policy_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "BasicFirstExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/BasicFirstExample.java",
+      "copied_to": "VM_placement_policies/BasicFirstExample.java"
+    },
+    {
+      "file_name": "BrokerTargetDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/BrokerTargetDatacenterExample.java",
+      "copied_to": "VM_placement_policies/BrokerTargetDatacenterExample.java"
+    },
+    {
+      "file_name": "CloudletsTableBuilderFormattingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/CloudletsTableBuilderFormattingExample.java",
+      "copied_to": "VM_placement_policies/CloudletsTableBuilderFormattingExample.java"
+    },
+    {
+      "file_name": "CostsExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/costs/CostsExample1.java",
+      "copied_to": "VM_placement_policies/CostsExample1.java"
+    },
+    {
+      "file_name": "DatacenterBrokersMappingComparison.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterBrokersMappingComparison.java",
+      "copied_to": "VM_placement_policies/DatacenterBrokersMappingComparison.java"
+    },
+    {
+      "file_name": "DatacenterSelectionByTimeZoneExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterSelectionByTimeZoneExample.java",
+      "copied_to": "VM_placement_policies/DatacenterSelectionByTimeZoneExample.java"
+    },
+    {
+      "file_name": "DynamicVmAllocationPolicyBestFitExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/DynamicVmAllocationPolicyBestFitExample.java",
+      "copied_to": "VM_placement_policies/DynamicVmAllocationPolicyBestFitExample.java"
+    },
+    {
+      "file_name": "SelectNextDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/SelectNextDatacenterExample.java",
+      "copied_to": "VM_placement_policies/SelectNextDatacenterExample.java"
+    }
+  ],
+  "text_for_embedding": "VmAllocationPolicySimple generation context. Document type: allocation_policy_context. entity: VmAllocationPolicySimple. generation_use_case: Use as a default VM placement policy when no custom placement logic is requested.. applies_to: DatacenterSimple. code_pattern: new DatacenterSimple(simulation, hostList, new VmAllocationPolicySimple()). generation_notes: Assign VM allocation policies to DatacenterSimple.; Do not manually place VMs on Hosts when the requested model should use allocation policies.; Use the policy only when the requested placement behavior matches its purpose.. guardrails: Pass the allocation policy to the DatacenterSimple constructor.; Do not assign VmAllocationPolicy objects to HostSimple or VmSimple.; Use migration policies only when the model includes migration or utilization-threshold behavior.",
+  "metadata": {
+    "document_id": "policy_vm_allocation_policy_simple",
+    "internal_doc_type": "allocation_policy_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "allocation_policy_context",
+      "VmAllocationPolicySimple",
+      "DatacenterSimple"
+    ],
+    "source_files": [
+      "BasicFirstExample.java",
+      "BrokerTargetDatacenterExample.java",
+      "CloudletsTableBuilderFormattingExample.java",
+      "CostsExample1.java",
+      "DatacenterBrokersMappingComparison.java",
+      "DatacenterSelectionByTimeZoneExample.java",
+      "DynamicVmAllocationPolicyBestFitExample.java",
+      "SelectNextDatacenterExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "VmAllocationPolicySimple",
+    "applies_to": "DatacenterSimple",
+    "generation_use_case": "Use as a default VM placement policy when no custom placement logic is requested.",
+    "code_pattern": "new DatacenterSimple(simulation, hostList, new VmAllocationPolicySimple())",
+    "generation_notes": [
+      "Assign VM allocation policies to DatacenterSimple.",
+      "Do not manually place VMs on Hosts when the requested model should use allocation policies.",
+      "Use the policy only when the requested placement behavior matches its purpose."
+    ],
+    "guardrails": [
+      "Pass the allocation policy to the DatacenterSimple constructor.",
+      "Do not assign VmAllocationPolicy objects to HostSimple or VmSimple.",
+      "Use migration policies only when the model includes migration or utilization-threshold behavior."
+    ]
+  }
+}

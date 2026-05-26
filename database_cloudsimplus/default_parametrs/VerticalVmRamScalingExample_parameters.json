@@ -1,0 +1,60 @@
+{
+  "id": "config_vertical_vm_ram_scaling_example_parameters",
+  "doc_title": "VerticalVmRamScalingExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VerticalVmRamScalingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/autoscaling/VerticalVmRamScalingExample.java",
+      "copied_to": "default_parametrs/VerticalVmRamScalingExample.java"
+    }
+  ],
+  "text_for_embedding": "VerticalVmRamScalingExample default parameters. Document type: configuration_context. config_name: vertical_vm_ram_scaling_example_parameters. generation_notes: Use when generating a model similar to VerticalVmRamScalingExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: SCHEDULING_INTERVAL=1; HOSTS=1; HOST_PES=8; HOST_RAM=20000; HOST_MIPS=1000; VMS=1; VM_RAM=1000; VM_PES=5; VM_MIPS=1000; VM_RAM_SCALING_FACTOR=0.1; CLOUDLET_PES=1; BW=100000; STORAGE=10000000",
+  "metadata": {
+    "document_id": "config_vertical_vm_ram_scaling_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "vertical_vm_ram_scaling_example_parameters"
+    ],
+    "source_files": [
+      "VerticalVmRamScalingExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "vertical_vm_ram_scaling_example_parameters",
+    "defaults": {
+      "SCHEDULING_INTERVAL": 1,
+      "HOSTS": 1,
+      "HOST_PES": 8,
+      "HOST_RAM": 20000,
+      "HOST_MIPS": 1000,
+      "VMS": 1,
+      "VM_RAM": 1000,
+      "VM_PES": 5,
+      "VM_MIPS": 1000,
+      "VM_RAM_SCALING_FACTOR": 0.1,
+      "CLOUDLET_PES": 1,
+      "BW": 100000,
+      "STORAGE": 10000000
+    },
+    "generation_notes": [
+      "Use when generating a model similar to VerticalVmRamScalingExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

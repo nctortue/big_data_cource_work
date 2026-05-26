@@ -1,0 +1,90 @@
+{
+  "id": "pattern_vm_migration_when_cpu_metric_is_violated_example",
+  "doc_title": "VmMigrationWhenCpuMetricIsViolatedExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/sla/VmMigrationWhenCpuMetricIsViolatedExample.java",
+      "copied_to": "ready_made_examples_of_models/VmMigrationWhenCpuMetricIsViolatedExample.java"
+    }
+  ],
+  "text_for_embedding": "VmMigrationWhenCpuMetricIsViolatedExample model generation pattern. Document type: composition_pattern. pattern_name: vm_migration_when_cpu_metric_is_violated_example. goal: This example shows how to do a migration using CpuUtilization threshold defined in an SLA Contract.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); submit VM list using broker.submitVmList(vmList); create VmSimple list; create CloudletSimple list; submit Cloudlet list using broker.submitCloudletList(cloudletList); create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; VmAllocationPolicyMigrationWorstFitStaticThreshold. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationWorstFitStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nfinal var broker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList()).build();\nbroker.submitVmList(vmList);\nfinal Vm vm = new VmSimple(vmList.size(), VM_MIPS, VM_PES_NUM);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nfinal UtilizationModel um = new UtilizationModelDynamic(UtilizationModel.Unit.ABSOLUTE, 50);\n= new CloudletSimple(\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModelCpu(cpuUtilizationModel)\n.setUtilizationModelRam(um)\n.setUtilizationModelBw(um);\nbroker.submitCloudletList(cloudletList);\nfinal UtilizationModelDynamic um = new UtilizationModelDynamic(initialCpuUsagePercent);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(HOST_NUMBER_OF_PES, HOST_MIPS_BY_PE));\n= new VmAllocationPolicyMigrationWorstFitStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, allocationPolicy);\nprivate Host createHost(final int pesNumber, final long mipsByPe) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setRamProvisioner(new ResourceProvisionerSimple());\nhost.setBwProvisioner(new ResourceProvisionerSimple());\nhost.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(mips));",
+  "metadata": {
+    "document_id": "pattern_vm_migration_when_cpu_metric_is_violated_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "vm_migration_when_cpu_metric_is_violated_example",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyMigrationWorstFitStaticThreshold",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "VmMigrationWhenCpuMetricIsViolatedExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "vm_migration_when_cpu_metric_is_violated_example",
+    "goal": "This example shows how to do a migration using CpuUtilization threshold defined in an SLA Contract.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyMigrationWorstFitStaticThreshold",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "create CloudletSimple list",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationWorstFitStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nfinal var broker = new DatacenterBrokerSimple(simulation);\nsimulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList()).build();\nbroker.submitVmList(vmList);\nfinal Vm vm = new VmSimple(vmList.size(), VM_MIPS, VM_PES_NUM);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nfinal UtilizationModel um = new UtilizationModelDynamic(UtilizationModel.Unit.ABSOLUTE, 50);\n= new CloudletSimple(\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUTSIZE)\n.setUtilizationModelCpu(cpuUtilizationModel)\n.setUtilizationModelRam(um)\n.setUtilizationModelBw(um);\nbroker.submitCloudletList(cloudletList);\nfinal UtilizationModelDynamic um = new UtilizationModelDynamic(initialCpuUsagePercent);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(HOST_NUMBER_OF_PES, HOST_MIPS_BY_PE));\n= new VmAllocationPolicyMigrationWorstFitStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, allocationPolicy);\nprivate Host createHost(final int pesNumber, final long mipsByPe) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setRamProvisioner(new ResourceProvisionerSimple());\nhost.setBwProvisioner(new ResourceProvisionerSimple());\nhost.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(mips));",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

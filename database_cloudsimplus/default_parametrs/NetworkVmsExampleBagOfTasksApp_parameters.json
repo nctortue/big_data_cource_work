@@ -1,0 +1,49 @@
+{
+  "id": "config_network_vms_example_bag_of_tasks_app_parameters",
+  "doc_title": "NetworkVmsExampleBagOfTasksApp default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkVmsExampleBagOfTasksApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleBagOfTasksApp.java",
+      "copied_to": "default_parametrs/NetworkVmsExampleBagOfTasksApp.java"
+    }
+  ],
+  "text_for_embedding": "NetworkVmsExampleBagOfTasksApp default parameters. Document type: configuration_context. config_name: network_vms_example_bag_of_tasks_app_parameters. generation_notes: Use when generating a model similar to NetworkVmsExampleBagOfTasksApp.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: CLOUDLET_LENGTH=1; CLOUDLETS_BY_APP=2",
+  "metadata": {
+    "document_id": "config_network_vms_example_bag_of_tasks_app_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "network_vms_example_bag_of_tasks_app_parameters"
+    ],
+    "source_files": [
+      "NetworkVmsExampleBagOfTasksApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "network_vms_example_bag_of_tasks_app_parameters",
+    "defaults": {
+      "CLOUDLET_LENGTH": 1,
+      "CLOUDLETS_BY_APP": 2
+    },
+    "generation_notes": [
+      "Use when generating a model similar to NetworkVmsExampleBagOfTasksApp."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

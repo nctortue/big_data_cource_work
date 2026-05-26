@@ -1,0 +1,59 @@
+{
+  "id": "config_cloudlets_table_builder_formatting_example_parameters",
+  "doc_title": "CloudletsTableBuilderFormattingExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "CloudletsTableBuilderFormattingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/CloudletsTableBuilderFormattingExample.java",
+      "copied_to": "default_parametrs/CloudletsTableBuilderFormattingExample.java"
+    }
+  ],
+  "text_for_embedding": "CloudletsTableBuilderFormattingExample default parameters. Document type: configuration_context. config_name: cloudlets_table_builder_formatting_example_parameters. generation_notes: Use when generating a model similar to CloudletsTableBuilderFormattingExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOSTS=1; HOST_PES=8; HOST_MIPS=1000; HOST_RAM=2048; HOST_BW=10000; HOST_STORAGE=1000000; VMS=2; VM_PES=4; CLOUDLETS=4; CLOUDLET_PES=2; CLOUDLET_LENGTH_SHORT=124963; CLOUDLET_LENGTH_LONG=984174395",
+  "metadata": {
+    "document_id": "config_cloudlets_table_builder_formatting_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "cloudlets_table_builder_formatting_example_parameters"
+    ],
+    "source_files": [
+      "CloudletsTableBuilderFormattingExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "cloudlets_table_builder_formatting_example_parameters",
+    "defaults": {
+      "HOSTS": 1,
+      "HOST_PES": 8,
+      "HOST_MIPS": 1000,
+      "HOST_RAM": 2048,
+      "HOST_BW": 10000,
+      "HOST_STORAGE": 1000000,
+      "VMS": 2,
+      "VM_PES": 4,
+      "CLOUDLETS": 4,
+      "CLOUDLET_PES": 2,
+      "CLOUDLET_LENGTH_SHORT": 124963,
+      "CLOUDLET_LENGTH_LONG": 984174395
+    },
+    "generation_notes": [
+      "Use when generating a model similar to CloudletsTableBuilderFormattingExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

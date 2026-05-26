@@ -1,0 +1,84 @@
+{
+  "id": "entity_vm_allocation_policy_simple",
+  "doc_title": "VmAllocationPolicySimple generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "BasicFirstExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/BasicFirstExample.java",
+      "copied_to": "cloudsimplus_entities/BasicFirstExample.java"
+    },
+    {
+      "file_name": "BrokerTargetDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/BrokerTargetDatacenterExample.java",
+      "copied_to": "cloudsimplus_entities/BrokerTargetDatacenterExample.java"
+    },
+    {
+      "file_name": "DatacenterBrokersMappingComparison.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterBrokersMappingComparison.java",
+      "copied_to": "cloudsimplus_entities/DatacenterBrokersMappingComparison.java"
+    },
+    {
+      "file_name": "DatacenterSelectionByTimeZoneExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/DatacenterSelectionByTimeZoneExample.java",
+      "copied_to": "cloudsimplus_entities/DatacenterSelectionByTimeZoneExample.java"
+    }
+  ],
+  "text_for_embedding": "VmAllocationPolicySimple generation context. Document type: entity_context. entity: VmAllocationPolicySimple. purpose_for_generation: CloudSim Plus generation entity or policy: VmAllocationPolicySimple.. constructor_patterns: new VmAllocationPolicySimple(); new VmAllocationPolicySimple(this::bestFitHostSelectionPolicy). generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: return new DatacenterSimple(sim, hostList, new VmAllocationPolicySimple());; final var allocationPolicy = new VmAllocationPolicySimple(this::bestFitHostSelectionPolicy);; final var vmAllocationPolicy = new VmAllocationPolicySimple();; return new DatacenterSimple(simulation, hostList, new VmAllocationPolicySimple(), createSanArray());; datacenters.add(new DatacenterSimple(simulation, new VmAllocationPolicySimple()));",
+  "metadata": {
+    "document_id": "entity_vm_allocation_policy_simple",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "VmAllocationPolicySimple"
+    ],
+    "source_files": [
+      "BasicFirstExample.java",
+      "BrokerTargetDatacenterExample.java",
+      "DatacenterBrokersMappingComparison.java",
+      "DatacenterSelectionByTimeZoneExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "VmAllocationPolicySimple",
+    "purpose_for_generation": "CloudSim Plus generation entity or policy: VmAllocationPolicySimple.",
+    "constructor_patterns": [
+      "new VmAllocationPolicySimple()",
+      "new VmAllocationPolicySimple(this::bestFitHostSelectionPolicy)"
+    ],
+    "common_methods": [],
+    "created_before": [
+      "simulation.start()"
+    ],
+    "usually_used_with": [
+      "CloudSimPlus",
+      "DatacenterSimple",
+      "VmSimple",
+      "CloudletSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "return new DatacenterSimple(sim, hostList, new VmAllocationPolicySimple());",
+      "final var allocationPolicy = new VmAllocationPolicySimple(this::bestFitHostSelectionPolicy);",
+      "final var vmAllocationPolicy = new VmAllocationPolicySimple();",
+      "return new DatacenterSimple(simulation, hostList, new VmAllocationPolicySimple(), createSanArray());",
+      "datacenters.add(new DatacenterSimple(simulation, new VmAllocationPolicySimple()));"
+    ]
+  },
+  "entity": "VmAllocationPolicySimple"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "pattern_power_example_scheduling_interval",
+  "doc_title": "PowerExampleSchedulingInterval model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "PowerExampleSchedulingInterval.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/power/PowerExampleSchedulingInterval.java",
+      "copied_to": "ready_made_examples_of_models/PowerExampleSchedulingInterval.java"
+    }
+  ],
+  "text_for_embedding": "PowerExampleSchedulingInterval model generation pattern. Document type: composition_pattern. pattern_name: power_example_scheduling_interval. goal: An example to show how the accuracy of power consumption may change according to different Datacenter scheduling intervals.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances; create VmSimple list; create CloudletSimple list. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: simulation = new CloudSimPlus();\ndatacenter0 = createDatacenterSimple();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nprivate Datacenter createDatacenterSimple() {\nfinal var dc = new DatacenterSimple(simulation, hostList);\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\n.setVmScheduler(new VmSchedulerTimeShared())\nprivate List<Vm> createVms() {\nfinal var vm = new VmSimple(i, 1000, VM_PES);\nvm.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared())\nprivate List<Cloudlet> createCloudlets() {\nfinal var utilization = new UtilizationModelDynamic(0.2);\nnew CloudletSimple(i, length, CLOUDLET_PES)\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelRam(utilization)\n.setUtilizationModelBw(utilization);",
+  "metadata": {
+    "document_id": "pattern_power_example_scheduling_interval",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "power_example_scheduling_interval",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "PowerExampleSchedulingInterval.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "power_example_scheduling_interval",
+    "goal": "An example to show how the accuracy of power consumption may change according to different Datacenter scheduling intervals.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "simulation = new CloudSimPlus();\ndatacenter0 = createDatacenterSimple();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\ncloudletList = createCloudlets();\nbroker0.submitVmList(vmList);\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nprivate Datacenter createDatacenterSimple() {\nfinal var dc = new DatacenterSimple(simulation, hostList);\npeList.add(new PeSimple(1000));\nfinal var host = new HostSimple(ram, bw, storage, peList);\n.setVmScheduler(new VmSchedulerTimeShared())\nprivate List<Vm> createVms() {\nfinal var vm = new VmSimple(i, 1000, VM_PES);\nvm.setRam(512).setBw(1000).setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerTimeShared())\nprivate List<Cloudlet> createCloudlets() {\nfinal var utilization = new UtilizationModelDynamic(0.2);\nnew CloudletSimple(i, length, CLOUDLET_PES)\n.setFileSize(1024)\n.setOutputSize(1024)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelRam(utilization)\n.setUtilizationModelBw(utilization);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

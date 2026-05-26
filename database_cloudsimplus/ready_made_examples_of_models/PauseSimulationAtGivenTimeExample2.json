@@ -1,0 +1,88 @@
+{
+  "id": "pattern_pause_simulation_at_given_time_example2",
+  "doc_title": "PauseSimulationAtGivenTimeExample2 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "PauseSimulationAtGivenTimeExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/simulationstatus/PauseSimulationAtGivenTimeExample2.java",
+      "copied_to": "ready_made_examples_of_models/PauseSimulationAtGivenTimeExample2.java"
+    }
+  ],
+  "text_for_embedding": "PauseSimulationAtGivenTimeExample2 model generation pattern. Document type: composition_pattern. pattern_name: pause_simulation_at_given_time_example2. goal: An example showing how to pause the simulation at a given time in order to collect some partial results.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerSpaceShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmSchedulerTimeShared. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nthis.simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nthis.broker = new DatacenterBrokerSimple(simulation);\nthis.broker.submitVmList(vmList);\nthis.broker.submitCloudletList(cloudletList);\nthis.simulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nprivate DatacenterSimple createDatacenter() {\nfinal var host0 = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());\nreturn new VmSimple(1000, 1)\n.setRam(512)\n.setBw(1000)\n.setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nreturn new CloudletSimple(10000, vm.getPesNumber())\n.setFileSize(300)\n.setOutputSize(300)\n.setUtilizationModel(new UtilizationModelFull())",
+  "metadata": {
+    "document_id": "pattern_pause_simulation_at_given_time_example2",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "pause_simulation_at_given_time_example2",
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "PauseSimulationAtGivenTimeExample2.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "pause_simulation_at_given_time_example2",
+    "goal": "An example showing how to pause the simulation at a given time in order to collect some partial results.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerSpaceShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nthis.simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter();\nthis.broker = new DatacenterBrokerSimple(simulation);\nthis.broker.submitVmList(vmList);\nthis.broker.submitCloudletList(cloudletList);\nthis.simulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nprivate DatacenterSimple createDatacenter() {\nfinal var host0 = createHost();\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(mips));\nreturn new HostSimple(ram, bw, storage, peList).setVmScheduler(new VmSchedulerTimeShared());\nreturn new VmSimple(1000, 1)\n.setRam(512)\n.setBw(1000)\n.setSize(10000)\n.setCloudletScheduler(new CloudletSchedulerSpaceShared());\nreturn new CloudletSimple(10000, vm.getPesNumber())\n.setFileSize(300)\n.setOutputSize(300)\n.setUtilizationModel(new UtilizationModelFull())",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "entity_utilization_model_full",
+  "doc_title": "UtilizationModelFull generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleBagOfTasksApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleBagOfTasksApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleBagOfTasksApp.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleSimpleApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleSimpleApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleSimpleApp.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleWorkflowApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleWorkflowApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleWorkflowApp.java"
+    }
+  ],
+  "text_for_embedding": "UtilizationModelFull generation context. Document type: entity_context. entity: UtilizationModelFull. purpose_for_generation: Defines full utilization of CPU, RAM or bandwidth resources.. constructor_patterns: new UtilizationModelFull(). common_methods: getUtilization. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: final var utilizationModel = new UtilizationModelFull();; .setUtilizationModel(new UtilizationModelFull())\n.setVm(vm)\n.setBroker(vm.getBroker());; .setUtilizationModelCpu(new UtilizationModelFull());; final var utilizationCpu = new UtilizationModelFull();; .setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelBw(new UtilizationModelDynamic(initialBwUtilizationPercent))\n.setUtilizationModelRam(ramUtilizationModel);",
+  "metadata": {
+    "document_id": "entity_utilization_model_full",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "UtilizationModelFull"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkVmsExampleBagOfTasksApp.java",
+      "NetworkVmsExampleSimpleApp.java",
+      "NetworkVmsExampleWorkflowApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "UtilizationModelFull",
+    "purpose_for_generation": "Defines full utilization of CPU, RAM or bandwidth resources.",
+    "constructor_patterns": [
+      "new UtilizationModelFull()"
+    ],
+    "common_methods": [
+      "getUtilization"
+    ],
+    "created_before": [
+      "CloudletSimple creation"
+    ],
+    "usually_used_with": [
+      "CloudletSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "final var utilizationModel = new UtilizationModelFull();",
+      ".setUtilizationModel(new UtilizationModelFull())\n.setVm(vm)\n.setBroker(vm.getBroker());",
+      ".setUtilizationModelCpu(new UtilizationModelFull());",
+      "final var utilizationCpu = new UtilizationModelFull();",
+      ".setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelBw(new UtilizationModelDynamic(initialBwUtilizationPercent))\n.setUtilizationModelRam(ramUtilizationModel);",
+      "final var utilization = new UtilizationModelFull();",
+      "final var utilizationFull = new UtilizationModelFull();",
+      ".setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelBw(ramAndBwUtilizationModel)\n.setUtilizationModelRam(ramAndBwUtilizationModel);"
+    ]
+  },
+  "entity": "UtilizationModelFull"
+}

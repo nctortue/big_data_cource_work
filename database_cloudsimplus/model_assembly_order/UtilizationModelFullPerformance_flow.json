@@ -1,0 +1,75 @@
+{
+  "id": "flow_utilization_model_full_performance",
+  "doc_title": "UtilizationModelFullPerformance model assembly order",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "generation_flow",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "UtilizationModelFullPerformance.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/performance/UtilizationModelFullPerformance.java",
+      "copied_to": "model_assembly_order/UtilizationModelFullPerformance.java"
+    }
+  ],
+  "text_for_embedding": "UtilizationModelFullPerformance model assembly order. Document type: generation_flow. flow_name: utilization_model_full_performance_flow. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances; create VmSimple list; create CloudletSimple list. required_entities: CloudSimPlus; CloudletSimple; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelFull; VmAllocationPolicyFirstFit; VmSimple. guardrails: Preserve the dependency order from the source example.; Submit VMs and Cloudlets through a broker.; Extract results after the simulation finishes unless the model is explicitly event-driven.",
+  "metadata": {
+    "document_id": "flow_utilization_model_full_performance",
+    "internal_doc_type": "generation_flow",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "generation_flow",
+      "utilization_model_full_performance_flow",
+      "CloudSimPlus",
+      "CloudletSimple",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmSimple"
+    ],
+    "source_files": [
+      "UtilizationModelFullPerformance.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "flow_name": "utilization_model_full_performance_flow",
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSimple",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelFull",
+      "VmAllocationPolicyFirstFit",
+      "VmSimple"
+    ],
+    "guardrails": [
+      "Preserve the dependency order from the source example.",
+      "Submit VMs and Cloudlets through a broker.",
+      "Extract results after the simulation finishes unless the model is explicitly event-driven."
+    ]
+  }
+}

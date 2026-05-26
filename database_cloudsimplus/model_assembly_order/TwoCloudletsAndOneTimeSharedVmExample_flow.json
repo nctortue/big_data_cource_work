@@ -1,0 +1,83 @@
+{
+  "id": "flow_two_cloudlets_and_one_time_shared_vm_example",
+  "doc_title": "TwoCloudletsAndOneTimeSharedVmExample model assembly order",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "generation_flow",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "TwoCloudletsAndOneTimeSharedVmExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/schedulers/TwoCloudletsAndOneTimeSharedVmExample.java",
+      "copied_to": "model_assembly_order/TwoCloudletsAndOneTimeSharedVmExample.java"
+    }
+  ],
+  "text_for_embedding": "TwoCloudletsAndOneTimeSharedVmExample model assembly order. Document type: generation_flow. flow_name: two_cloudlets_and_one_time_shared_vm_example_flow. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; create VmSimple list; submit VM list using broker.submitVmList(vmList); create CloudletSimple list; submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create Host list with PeSimple resources. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. guardrails: Preserve the dependency order from the source example.; Submit VMs and Cloudlets through a broker.; Extract results after the simulation finishes unless the model is explicitly event-driven.",
+  "metadata": {
+    "document_id": "flow_two_cloudlets_and_one_time_shared_vm_example",
+    "internal_doc_type": "generation_flow",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "generation_flow",
+      "two_cloudlets_and_one_time_shared_vm_example_flow",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "TwoCloudletsAndOneTimeSharedVmExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "flow_name": "two_cloudlets_and_one_time_shared_vm_example_flow",
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "create VmSimple list",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create CloudletSimple list",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create DatacenterSimple using simulation and hostList"
+    ],
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "guardrails": [
+      "Preserve the dependency order from the source example.",
+      "Submit VMs and Cloudlets through a broker.",
+      "Extract results after the simulation finishes unless the model is explicitly event-driven."
+    ]
+  }
+}

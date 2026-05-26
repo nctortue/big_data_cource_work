@@ -1,0 +1,79 @@
+{
+  "id": "flow_basic_cloudsim_model",
+  "doc_title": "Basic CloudSim Plus model assembly order",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "generation_flow",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "BasicFirstExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/BasicFirstExample.java",
+      "copied_to": "model_assembly_order/BasicFirstExample.java"
+    },
+    {
+      "file_name": "ReducedExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/ReducedExample.java",
+      "copied_to": "model_assembly_order/ReducedExample.java"
+    }
+  ],
+  "text_for_embedding": "Basic CloudSim Plus model assembly order. Document type: generation_flow. flow_name: basic_cloudsim_plus_model_flow. construction_order: create CloudSimPlus simulation; create Host list with PeSimple resources; create DatacenterSimple using simulation and hostList; create DatacenterBrokerSimple using simulation; create VmSimple list; create CloudletSimple list; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); print results using CloudletsTableBuilder. required_entities: CloudSimPlus; PeSimple; HostSimple; DatacenterSimple; DatacenterBrokerSimple; VmSimple; CloudletSimple; CloudletsTableBuilder. guardrails: simulation.start() must be called after VM and Cloudlet submission.; DatacenterSimple requires at least one Host.; HostSimple requires at least one PeSimple.",
+  "metadata": {
+    "document_id": "flow_basic_cloudsim_model",
+    "internal_doc_type": "generation_flow",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "generation_flow",
+      "basic_cloudsim_plus_model_flow",
+      "CloudSimPlus",
+      "PeSimple",
+      "HostSimple",
+      "DatacenterSimple",
+      "DatacenterBrokerSimple",
+      "VmSimple",
+      "CloudletSimple",
+      "CloudletsTableBuilder"
+    ],
+    "source_files": [
+      "BasicFirstExample.java",
+      "ReducedExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "flow_name": "basic_cloudsim_plus_model_flow",
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create Host list with PeSimple resources",
+      "create DatacenterSimple using simulation and hostList",
+      "create DatacenterBrokerSimple using simulation",
+      "create VmSimple list",
+      "create CloudletSimple list",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder"
+    ],
+    "required_entities": [
+      "CloudSimPlus",
+      "PeSimple",
+      "HostSimple",
+      "DatacenterSimple",
+      "DatacenterBrokerSimple",
+      "VmSimple",
+      "CloudletSimple",
+      "CloudletsTableBuilder"
+    ],
+    "guardrails": [
+      "simulation.start() must be called after VM and Cloudlet submission.",
+      "DatacenterSimple requires at least one Host.",
+      "HostSimple requires at least one PeSimple."
+    ]
+  }
+}

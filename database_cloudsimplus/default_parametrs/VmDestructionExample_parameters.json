@@ -1,0 +1,58 @@
+{
+  "id": "config_vm_destruction_example_parameters",
+  "doc_title": "VmDestructionExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmDestructionExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/VmDestructionExample.java",
+      "copied_to": "default_parametrs/VmDestructionExample.java"
+    }
+  ],
+  "text_for_embedding": "VmDestructionExample default parameters. Document type: configuration_context. config_name: vm_destruction_example_parameters. generation_notes: Use when generating a model similar to VmDestructionExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: SCHEDULING_INTERVAL=1; HOSTS=1; HOST_PES=8; VMS=2; VM_PES=4; CLOUDLETS=4; CLOUDLET_PES=2; CLOUDLET_LENGTH=10000; RAM=2048; BW=10000; STORAGE=1000000",
+  "metadata": {
+    "document_id": "config_vm_destruction_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "vm_destruction_example_parameters"
+    ],
+    "source_files": [
+      "VmDestructionExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "vm_destruction_example_parameters",
+    "defaults": {
+      "SCHEDULING_INTERVAL": 1,
+      "HOSTS": 1,
+      "HOST_PES": 8,
+      "VMS": 2,
+      "VM_PES": 4,
+      "CLOUDLETS": 4,
+      "CLOUDLET_PES": 2,
+      "CLOUDLET_LENGTH": 10000,
+      "RAM": 2048,
+      "BW": 10000,
+      "STORAGE": 1000000
+    },
+    "generation_notes": [
+      "Use when generating a model similar to VmDestructionExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

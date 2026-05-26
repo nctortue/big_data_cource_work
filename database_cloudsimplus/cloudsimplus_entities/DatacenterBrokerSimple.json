@@ -1,0 +1,99 @@
+{
+  "id": "entity_datacenter_broker_simple",
+  "doc_title": "DatacenterBrokerSimple generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample1.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample1.java"
+    },
+    {
+      "file_name": "NetworkExample2.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample2.java",
+      "copied_to": "cloudsimplus_entities/NetworkExample2.java"
+    },
+    {
+      "file_name": "NetworkVmExampleAbstract.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmExampleAbstract.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmExampleAbstract.java"
+    },
+    {
+      "file_name": "NetworkVmsExampleSimpleApp.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/applications/NetworkVmsExampleSimpleApp.java",
+      "copied_to": "cloudsimplus_entities/NetworkVmsExampleSimpleApp.java"
+    }
+  ],
+  "text_for_embedding": "DatacenterBrokerSimple generation context. Document type: entity_context. entity: DatacenterBrokerSimple. purpose_for_generation: Submits VMs and Cloudlets on behalf of a user and stores finished Cloudlets.. constructor_patterns: new DatacenterBrokerSimple(simulation, \"App \"+i); new DatacenterBrokerSimple(simulation); new DatacenterBrokerSimple(simulation2). common_methods: submitVmList; submitCloudletList; submitCloudlet; submitVm; getCloudletFinishedList; getCloudletSubmittedList; setVmDestructionDelayFunction; setBatchVmCreation; setSelectClosestDatacenter. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: brokerList.add(new DatacenterBrokerSimple(simulation, \"App \"+i));; broker = new DatacenterBrokerSimple(simulation);; brokerList.add(new DatacenterBrokerSimple(simulation));; broker0 = new DatacenterBrokerSimple(simulation);; private DatacenterBrokerSimple createBroker(final Datacenter dc) {\nfinal var broker = new DatacenterBrokerSimple(simulation);",
+  "metadata": {
+    "document_id": "entity_datacenter_broker_simple",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "DatacenterBrokerSimple"
+    ],
+    "source_files": [
+      "NetworkExample1.java",
+      "NetworkExample2.java",
+      "NetworkVmExampleAbstract.java",
+      "NetworkVmsExampleSimpleApp.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "DatacenterBrokerSimple",
+    "purpose_for_generation": "Submits VMs and Cloudlets on behalf of a user and stores finished Cloudlets.",
+    "constructor_patterns": [
+      "new DatacenterBrokerSimple(simulation, \"App \"+i)",
+      "new DatacenterBrokerSimple(simulation)",
+      "new DatacenterBrokerSimple(simulation2)"
+    ],
+    "common_methods": [
+      "submitVmList",
+      "submitCloudletList",
+      "submitCloudlet",
+      "submitVm",
+      "getCloudletFinishedList",
+      "getCloudletSubmittedList",
+      "setVmDestructionDelayFunction",
+      "setBatchVmCreation",
+      "setSelectClosestDatacenter"
+    ],
+    "created_before": [
+      "broker.submitVmList(vmList)",
+      "broker.submitCloudletList(cloudletList)",
+      "simulation.start()"
+    ],
+    "usually_used_with": [
+      "CloudSimPlus",
+      "VmSimple",
+      "CloudletSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "brokerList.add(new DatacenterBrokerSimple(simulation, \"App \"+i));",
+      "broker = new DatacenterBrokerSimple(simulation);",
+      "brokerList.add(new DatacenterBrokerSimple(simulation));",
+      "broker0 = new DatacenterBrokerSimple(simulation);",
+      "private DatacenterBrokerSimple createBroker(final Datacenter dc) {\nfinal var broker = new DatacenterBrokerSimple(simulation);",
+      "final var broker = new DatacenterBrokerSimple(simulation);",
+      "return new DatacenterBrokerSimple(simulation).setBatchVmCreation(true);",
+      "final var broker2 = new DatacenterBrokerSimple(simulation2);"
+    ]
+  },
+  "entity": "DatacenterBrokerSimple"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "pattern_google_task_events_example1",
+  "doc_title": "GoogleTaskEventsExample1 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "GoogleTaskEventsExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/traces/google/GoogleTaskEventsExample1.java",
+      "copied_to": "ready_made_examples_of_models/GoogleTaskEventsExample1.java"
+    }
+  ],
+  "text_for_embedding": "GoogleTaskEventsExample1 model generation pattern. Document type: composition_pattern. pattern_name: google_task_events_example1. goal: An example showing how to use Google Cluster Data trace files.. construction_order: create CloudSimPlus simulation; submit VM list using broker.submitVmList(vmList); start simulation using simulation.start(); create CloudletSimple list; create DatacenterSimple using simulation and hostList; create HostSimple instances; create Host list with PeSimple resources; create VmSimple list; retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull; VmAllocationPolicySimple. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter = createDatacenter();\ncreateCloudletsAndBrokersFromTraceFile();\nbrokers.forEach(broker -> broker.submitVmList(createVms()));\nsimulation.start();\nprivate void createCloudletsAndBrokersFromTraceFile() {\nfinal var utilizationRam = new UtilizationModelDynamic(0, maxRamUsagePercent);\nreturn new CloudletSimple(CLOUDLET_LENGTH, pesNumber)\n.setFileSize(sizeInBytes)\n.setOutputSize(sizeInBytes)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelBw(new UtilizationModelDynamic(0.25))\n.setUtilizationModelRam(utilizationRam);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost());\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\nfinal Host host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(HOST_MIPS));\nprivate List<Vm> createVms() {\nreturn new VmSimple(VM_MIPS, VM_PES).setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE_MB);\nnew CloudletsTableBuilder(cloudletList)",
+  "metadata": {
+    "document_id": "pattern_google_task_events_example1",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "google_task_events_example1",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "GoogleTaskEventsExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "google_task_events_example1",
+    "goal": "An example showing how to use Google Cluster Data trace files.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmAllocationPolicySimple",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "start simulation using simulation.start()",
+      "create CloudletSimple list",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources",
+      "create VmSimple list",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter = createDatacenter();\ncreateCloudletsAndBrokersFromTraceFile();\nbrokers.forEach(broker -> broker.submitVmList(createVms()));\nsimulation.start();\nprivate void createCloudletsAndBrokersFromTraceFile() {\nfinal var utilizationRam = new UtilizationModelDynamic(0, maxRamUsagePercent);\nreturn new CloudletSimple(CLOUDLET_LENGTH, pesNumber)\n.setFileSize(sizeInBytes)\n.setOutputSize(sizeInBytes)\n.setUtilizationModelCpu(new UtilizationModelFull())\n.setUtilizationModelBw(new UtilizationModelDynamic(0.25))\n.setUtilizationModelRam(utilizationRam);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost());\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\nfinal Host host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nhost.setVmScheduler(new VmSchedulerTimeShared());\npeList.add(new PeSimple(HOST_MIPS));\nprivate List<Vm> createVms() {\nreturn new VmSimple(VM_MIPS, VM_PES).setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE_MB);\nnew CloudletsTableBuilder(cloudletList)",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+pandas==2.0.3
+pyspark==3.5.1
+reportlab==4.2.2
+requests==2.32.3

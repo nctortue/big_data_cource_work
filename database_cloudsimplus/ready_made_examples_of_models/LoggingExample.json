@@ -1,0 +1,91 @@
+{
+  "id": "pattern_logging_example",
+  "doc_title": "LoggingExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "LoggingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/LoggingExample.java",
+      "copied_to": "ready_made_examples_of_models/LoggingExample.java"
+    }
+  ],
+  "text_for_embedding": "LoggingExample model generation pattern. Document type: composition_pattern. pattern_name: logging_example. goal: An example showing how CloudSim Plus is flexible in managing logs of different entities.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); retrieve finished Cloudlets using broker.getCloudletFinishedList(); print results using CloudletsTableBuilder; create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletScheduler; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.allocationpolicies.VmAllocationPolicy;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\nbroker0.submitVmList(vmList);\ncloudletList = createCloudlets(new UtilizationModelDynamic(0.05));\ncloudletList.addAll(createCloudlets(createDynamicUtilizationModel()));\ncloudletList.addAll(createCloudlets(createDynamicUtilizationModel(), 10));\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nLog.setLevel(VmAllocationPolicy.LOGGER, Level.OFF);\nfinal var utilizationModel = new UtilizationModelDynamic(0.5);\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(pes);\nnew VmAllocationPolicyMigrationStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, vmAllocationPolicy);\nprivate Host createHost(final int pes) {\npeList.add(new PeSimple(HOST_MIPS));\nreturn new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(VM_MIPS, VM_PES);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE);\nprivate List<Cloudlet> createCloudlets(final UtilizationModel utilizationModel) {\nreturn createCloudlets(utilizationModel, 0);\nprivate List<Cloudlet> createCloudlets(final UtilizationModel utilizationModel, final double submissionDelay) {\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES, utilizationModel);\ncloudlet.setSizes(1024);",
+  "metadata": {
+    "document_id": "pattern_logging_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "logging_example",
+      "CloudSimPlus",
+      "CloudletScheduler",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyMigrationStaticThreshold",
+      "VmSchedulerSpaceShared"
+    ],
+    "source_files": [
+      "LoggingExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "logging_example",
+    "goal": "An example showing how CloudSim Plus is flexible in managing logs of different entities.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletScheduler",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicyMigrationStaticThreshold",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "print results using CloudletsTableBuilder",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.allocationpolicies.VmAllocationPolicy;\nimport org.cloudsimplus.allocationpolicies.migration.VmAllocationPolicyMigrationStaticThreshold;\nimport org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenter0 = createDatacenter();\nbroker0 = new DatacenterBrokerSimple(simulation);\nvmList = createVms();\nbroker0.submitVmList(vmList);\ncloudletList = createCloudlets(new UtilizationModelDynamic(0.05));\ncloudletList.addAll(createCloudlets(createDynamicUtilizationModel()));\ncloudletList.addAll(createCloudlets(createDynamicUtilizationModel(), 10));\nbroker0.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(cloudletFinishedList).build();\nLog.setLevel(VmAllocationPolicy.LOGGER, Level.OFF);\nfinal var utilizationModel = new UtilizationModelDynamic(0.5);\nprivate Datacenter createDatacenter() {\nfinal var host = createHost(pes);\nnew VmAllocationPolicyMigrationStaticThreshold(\nfinal var dc = new DatacenterSimple(simulation, hostList, vmAllocationPolicy);\nprivate Host createHost(final int pes) {\npeList.add(new PeSimple(HOST_MIPS));\nreturn new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, peList);\nprivate List<Vm> createVms() {\nfinal Vm vm = new VmSimple(VM_MIPS, VM_PES);\nvm.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE);\nprivate List<Cloudlet> createCloudlets(final UtilizationModel utilizationModel) {\nreturn createCloudlets(utilizationModel, 0);\nprivate List<Cloudlet> createCloudlets(final UtilizationModel utilizationModel, final double submissionDelay) {\nfinal var cloudlet = new CloudletSimple(CLOUDLET_LENGTH, CLOUDLET_PES, utilizationModel);\ncloudlet.setSizes(1024);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

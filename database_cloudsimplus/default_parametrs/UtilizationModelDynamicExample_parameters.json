@@ -1,0 +1,58 @@
+{
+  "id": "config_utilization_model_dynamic_example_parameters",
+  "doc_title": "UtilizationModelDynamicExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "UtilizationModelDynamicExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/resourceusage/UtilizationModelDynamicExample.java",
+      "copied_to": "default_parametrs/UtilizationModelDynamicExample.java"
+    }
+  ],
+  "text_for_embedding": "UtilizationModelDynamicExample default parameters. Document type: configuration_context. config_name: utilization_model_dynamic_example_parameters. generation_notes: Use when generating a model similar to UtilizationModelDynamicExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOSTS=1; VMS=1; CLOUDLETS_PER_VM=1; RAM=2048; BW=10000; STORAGE=1000000; MIPS=1000; FILE_SIZE=300; OUTPUT_SIZE=300; CLOUDLET_LENGTH=10000; PES_NUMBER=2",
+  "metadata": {
+    "document_id": "config_utilization_model_dynamic_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "utilization_model_dynamic_example_parameters"
+    ],
+    "source_files": [
+      "UtilizationModelDynamicExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "utilization_model_dynamic_example_parameters",
+    "defaults": {
+      "HOSTS": 1,
+      "VMS": 1,
+      "CLOUDLETS_PER_VM": 1,
+      "RAM": 2048,
+      "BW": 10000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300,
+      "CLOUDLET_LENGTH": 10000,
+      "PES_NUMBER": 2
+    },
+    "generation_notes": [
+      "Use when generating a model similar to UtilizationModelDynamicExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

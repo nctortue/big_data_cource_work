@@ -1,0 +1,90 @@
+{
+  "id": "pattern_host_fault_injection_example1",
+  "doc_title": "HostFaultInjectionExample1 model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "HostFaultInjectionExample1.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/HostFaultInjectionExample1.java",
+      "copied_to": "ready_made_examples_of_models/HostFaultInjectionExample1.java"
+    }
+  ],
+  "text_for_embedding": "HostFaultInjectionExample1 model generation pattern. Document type: composition_pattern. pattern_name: host_fault_injection_example1. goal: Example showing how to inject random Pe faults into Hosts using HostFaultInjection objects.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; start simulation using simulation.start(); print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); submit VM list using broker.submitVmList(vmList); create VmSimple list; create CloudletSimple list; submit Cloudlet list using broker.submitCloudletList(cloudletList); create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; UtilizationModelFull. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nfinal var datacenter = createDatacenter();\nbrokerList = IntStream.range(0, BROKERS).mapToObj(i -> new DatacenterBrokerSimple(simulation)).toList();\ncreateVmsAndCloudlets();\nsimulation.start();\nbrokerList.forEach(broker -> new CloudletsTableBuilder(broker.getCloudletFinishedList()).setTitle(broker.toString()).build());\nprivate void createVmsAndCloudlets() {\nbroker.submitVmList(list);\nfinal Vm vm = new VmSimple(++createdVms, VM_MIPS, VM_PES);\n.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nfinal var utilizationModelDynamic = new UtilizationModelDynamic(0.1);\nfinal var utilizationModelFull = new UtilizationModelFull();\n= new CloudletSimple(++createdCloudlets, CLOUDLET_LENGTH, CLOUDLET_PES)\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUT_SIZE)\n.setUtilizationModelCpu(utilizationModelFull)\n.setUtilizationModelBw(utilizationModelDynamic)\n.setUtilizationModelBw(utilizationModelDynamic);\nbroker.submitCloudletList(cloudletList);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(id));\nfinal var dc = new DatacenterSimple(simulation, hostList);\npublic Host createHost(final int id) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, pesList);\n.setRamProvisioner(ramProvisioner)\n.setBwProvisioner(bwProvisioner)\n.setVmScheduler(vmScheduler)\npeList.add(new PeSimple(mips));\nfinal Vm clone = new VmSimple(vm.getMips(), vm.getPesNumber());\n.setSize(vm.getStorage().getCapacity())\n.setBw(vm.getBw().getCapacity())\n.setRam(vm.getBw().getCapacity())\nfinal var clone = new CloudletSimple(source.getLength(), source.getPesNumber());\n.setUtilizationModelBw(source.getUtilizationModelBw())\n.setUtilizationModel",
+  "metadata": {
+    "document_id": "pattern_host_fault_injection_example1",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "host_fault_injection_example1",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "HostFaultInjectionExample1.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "host_fault_injection_example1",
+    "goal": "Example showing how to inject random Pe faults into Hosts using HostFaultInjection objects.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "UtilizationModelFull",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "submit VM list using broker.submitVmList(vmList)",
+      "create VmSimple list",
+      "create CloudletSimple list",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create DatacenterSimple using simulation and hostList",
+      "create HostSimple instances",
+      "create Host list with PeSimple resources"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\nfinal var datacenter = createDatacenter();\nbrokerList = IntStream.range(0, BROKERS).mapToObj(i -> new DatacenterBrokerSimple(simulation)).toList();\ncreateVmsAndCloudlets();\nsimulation.start();\nbrokerList.forEach(broker -> new CloudletsTableBuilder(broker.getCloudletFinishedList()).setTitle(broker.toString()).build());\nprivate void createVmsAndCloudlets() {\nbroker.submitVmList(list);\nfinal Vm vm = new VmSimple(++createdVms, VM_MIPS, VM_PES);\n.setRam(VM_RAM).setBw(VM_BW).setSize(VM_SIZE)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nfinal var utilizationModelDynamic = new UtilizationModelDynamic(0.1);\nfinal var utilizationModelFull = new UtilizationModelFull();\n= new CloudletSimple(++createdCloudlets, CLOUDLET_LENGTH, CLOUDLET_PES)\n.setFileSize(CLOUDLET_FILESIZE)\n.setOutputSize(CLOUDLET_OUTPUT_SIZE)\n.setUtilizationModelCpu(utilizationModelFull)\n.setUtilizationModelBw(utilizationModelDynamic)\n.setUtilizationModelBw(utilizationModelDynamic);\nbroker.submitCloudletList(cloudletList);\nprivate Datacenter createDatacenter() {\nhostList.add(createHost(id));\nfinal var dc = new DatacenterSimple(simulation, hostList);\npublic Host createHost(final int id) {\nfinal var host = new HostSimple(HOST_RAM, HOST_BW, HOST_STORAGE, pesList);\n.setRamProvisioner(ramProvisioner)\n.setBwProvisioner(bwProvisioner)\n.setVmScheduler(vmScheduler)\npeList.add(new PeSimple(mips));\nfinal Vm clone = new VmSimple(vm.getMips(), vm.getPesNumber());\n.setSize(vm.getStorage().getCapacity())\n.setBw(vm.getBw().getCapacity())\n.setRam(vm.getBw().getCapacity())\nfinal var clone = new CloudletSimple(source.getLength(), source.getPesNumber());\n.setUtilizationModelBw(source.getUtilizationModelBw())\n.setUtilizationModelCpu(source.getUtilizationModelCpu())\n.setUtilizationModelRam(source.getUtilizationModelRam());",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

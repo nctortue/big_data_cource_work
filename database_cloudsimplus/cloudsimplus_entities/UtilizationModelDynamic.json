@@ -1,0 +1,102 @@
+{
+  "id": "entity_utilization_model_dynamic",
+  "doc_title": "UtilizationModelDynamic generation context",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "entity_context",
+  "rag_doc_type": "api_reference",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "LoadBalancerByHorizontalVmScalingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/autoscaling/LoadBalancerByHorizontalVmScalingExample.java",
+      "copied_to": "cloudsimplus_entities/LoadBalancerByHorizontalVmScalingExample.java"
+    },
+    {
+      "file_name": "VerticalVmCpuScalingDynamicThreshold.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/autoscaling/VerticalVmCpuScalingDynamicThreshold.java",
+      "copied_to": "cloudsimplus_entities/VerticalVmCpuScalingDynamicThreshold.java"
+    },
+    {
+      "file_name": "VerticalVmCpuScalingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/autoscaling/VerticalVmCpuScalingExample.java",
+      "copied_to": "cloudsimplus_entities/VerticalVmCpuScalingExample.java"
+    },
+    {
+      "file_name": "VerticalVmRamScalingExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/autoscaling/VerticalVmRamScalingExample.java",
+      "copied_to": "cloudsimplus_entities/VerticalVmRamScalingExample.java"
+    }
+  ],
+  "text_for_embedding": "UtilizationModelDynamic generation context. Document type: entity_context. entity: UtilizationModelDynamic. purpose_for_generation: Defines dynamic or fractional utilization of CPU, RAM or bandwidth resources.. constructor_patterns: new UtilizationModelDynamic(0.1); new UtilizationModelDynamic(1.0/CLOUDLETS); new UtilizationModelDynamic(0.01); new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization1); new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization2); new UtilizationModelDynamic(initialBwUtilizationPercent); new UtilizationModelDynamic(0.5); new UtilizationModelDynamic(0.2); new UtilizationModelDynamic(0.05); new UtilizationModelDynamic(0.3). common_methods: getUtilization; setUtilizationUpdateFunction; setMaxResourceUtilization. generation_notes: Use only the constructors and methods shown for this entity.; Do not mix methods from other CloudSim Plus object types into generated code.; Preserve the object ownership implied by the code patterns.. code_patterns: final var utilizadionModelDynamic = new UtilizationModelDynamic(0.1);; final var utilizationModelDynamic = new UtilizationModelDynamic(1.0/CLOUDLETS);; final var utilizationModelDynamic = new UtilizationModelDynamic(0.01);; final var ramModel1 = new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization1);; final var ramModel2 = new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization2);",
+  "metadata": {
+    "document_id": "entity_utilization_model_dynamic",
+    "internal_doc_type": "entity_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "entity_context",
+      "UtilizationModelDynamic"
+    ],
+    "source_files": [
+      "LoadBalancerByHorizontalVmScalingExample.java",
+      "VerticalVmCpuScalingDynamicThreshold.java",
+      "VerticalVmCpuScalingExample.java",
+      "VerticalVmRamScalingExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "entity": "UtilizationModelDynamic",
+    "purpose_for_generation": "Defines dynamic or fractional utilization of CPU, RAM or bandwidth resources.",
+    "constructor_patterns": [
+      "new UtilizationModelDynamic(0.1)",
+      "new UtilizationModelDynamic(1.0/CLOUDLETS)",
+      "new UtilizationModelDynamic(0.01)",
+      "new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization1)",
+      "new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization2)",
+      "new UtilizationModelDynamic(initialBwUtilizationPercent)",
+      "new UtilizationModelDynamic(0.5)",
+      "new UtilizationModelDynamic(0.2)",
+      "new UtilizationModelDynamic(0.05)",
+      "new UtilizationModelDynamic(0.3)",
+      "new UtilizationModelDynamic(0.4)",
+      "new UtilizationModelDynamic(initialCpuUsagePercent)",
+      "new UtilizationModelDynamic(1.0/cloudletsNumber)",
+      "new UtilizationModelDynamic(RAM_BW_RESOURCE_UTILIZATION_PERCENT)",
+      "new UtilizationModelDynamic(1.0)",
+      "new UtilizationModelDynamic(0.6)"
+    ],
+    "common_methods": [
+      "getUtilization",
+      "setUtilizationUpdateFunction",
+      "setMaxResourceUtilization"
+    ],
+    "created_before": [
+      "CloudletSimple creation"
+    ],
+    "usually_used_with": [
+      "CloudletSimple"
+    ],
+    "generation_notes": [
+      "Use only the constructors and methods shown for this entity.",
+      "Do not mix methods from other CloudSim Plus object types into generated code.",
+      "Preserve the object ownership implied by the code patterns."
+    ],
+    "code_patterns": [
+      "final var utilizadionModelDynamic = new UtilizationModelDynamic(0.1);",
+      "final var utilizationModelDynamic = new UtilizationModelDynamic(1.0/CLOUDLETS);",
+      "final var utilizationModelDynamic = new UtilizationModelDynamic(0.01);",
+      "final var ramModel1 = new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization1);",
+      "final var ramModel2 = new UtilizationModelDynamic(Unit.ABSOLUTE, initialRamUtilization2);",
+      ".setUtilizationModelBw(new UtilizationModelDynamic(initialBwUtilizationPercent))\n.setUtilizationModelRam(ramUtilizationModel);",
+      "final var utilizationModel = new UtilizationModelDynamic(0.5);",
+      "final var utilizationDynamic = new UtilizationModelDynamic(0.1);"
+    ]
+  },
+  "entity": "UtilizationModelDynamic"
+}

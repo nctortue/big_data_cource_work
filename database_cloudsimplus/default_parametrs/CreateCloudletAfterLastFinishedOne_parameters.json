@@ -1,0 +1,58 @@
+{
+  "id": "config_create_cloudlet_after_last_finished_one_parameters",
+  "doc_title": "CreateCloudletAfterLastFinishedOne default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "CreateCloudletAfterLastFinishedOne.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/dynamic/CreateCloudletAfterLastFinishedOne.java",
+      "copied_to": "default_parametrs/CreateCloudletAfterLastFinishedOne.java"
+    }
+  ],
+  "text_for_embedding": "CreateCloudletAfterLastFinishedOne default parameters. Document type: configuration_context. config_name: create_cloudlet_after_last_finished_one_parameters. generation_notes: Use when generating a model similar to CreateCloudletAfterLastFinishedOne.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOSTS=2; VMS=4; HOST_PES_NUMBER=4; VM_PES_NUMBER=2; CLOUDLETS=VMS*VM_PES_NUMBER; RAM=2048; BW=10000; STORAGE=1000000; MIPS=1000; CLOUDLET_LENGTH=10000; PES_NUMBER=1",
+  "metadata": {
+    "document_id": "config_create_cloudlet_after_last_finished_one_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "create_cloudlet_after_last_finished_one_parameters"
+    ],
+    "source_files": [
+      "CreateCloudletAfterLastFinishedOne.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "create_cloudlet_after_last_finished_one_parameters",
+    "defaults": {
+      "HOSTS": 2,
+      "VMS": 4,
+      "HOST_PES_NUMBER": 4,
+      "VM_PES_NUMBER": 2,
+      "CLOUDLETS": "VMS*VM_PES_NUMBER",
+      "RAM": 2048,
+      "BW": 10000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "CLOUDLET_LENGTH": 10000,
+      "PES_NUMBER": 1
+    },
+    "generation_notes": [
+      "Use when generating a model similar to CreateCloudletAfterLastFinishedOne."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

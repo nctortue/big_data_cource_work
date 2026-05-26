@@ -1,0 +1,57 @@
+{
+  "id": "config_network_example4_parameters",
+  "doc_title": "NetworkExample4 default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "NetworkExample4.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudbus/cloudsim/examples/network/NetworkExample4.java",
+      "copied_to": "default_parametrs/NetworkExample4.java"
+    }
+  ],
+  "text_for_embedding": "NetworkExample4 default parameters. Document type: configuration_context. config_name: network_example4_parameters. generation_notes: Use when generating a model similar to NetworkExample4.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: VM_PES=1; NETWORK_BW=10.0; RAM=512; BW=1000; STORAGE=1000000; MIPS=1000; VM_SIZE=10000; FILE_SIZE=1000; OUTPUT_SIZE=1000; CLOUDLET_LENGTH=100000",
+  "metadata": {
+    "document_id": "config_network_example4_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "network_example4_parameters"
+    ],
+    "source_files": [
+      "NetworkExample4.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "network_example4_parameters",
+    "defaults": {
+      "VM_PES": 1,
+      "NETWORK_BW": 10.0,
+      "RAM": 512,
+      "BW": 1000,
+      "STORAGE": 1000000,
+      "MIPS": 1000,
+      "VM_SIZE": 10000,
+      "FILE_SIZE": 1000,
+      "OUTPUT_SIZE": 1000,
+      "CLOUDLET_LENGTH": 100000
+    },
+    "generation_notes": [
+      "Use when generating a model similar to NetworkExample4."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

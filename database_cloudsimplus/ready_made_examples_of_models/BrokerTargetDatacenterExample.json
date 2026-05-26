@@ -1,0 +1,90 @@
+{
+  "id": "pattern_broker_target_datacenter_example",
+  "doc_title": "BrokerTargetDatacenterExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "BrokerTargetDatacenterExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/brokers/BrokerTargetDatacenterExample.java",
+      "copied_to": "ready_made_examples_of_models/BrokerTargetDatacenterExample.java"
+    }
+  ],
+  "text_for_embedding": "BrokerTargetDatacenterExample model generation pattern. Document type: composition_pattern. pattern_name: broker_target_datacenter_example. goal: An example showing how to make the DatacenterBrokerSimple to set a specific target Datacenter to place VMs, before trying the next Datacenter if VM placement fails (due to lack of suitable Hosts).. construction_order: create CloudSimPlus simulation; start simulation using simulation.start(); submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); create DatacenterBrokerSimple using simulation; print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); create DatacenterSimple using simulation and hostList; create Host list with PeSimple resources; create HostSimple instances. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; VmAllocationPolicySimple. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenterList = createDatacenters();\nsimulation.start();\nbrokerList.forEach(BrokerTargetDatacenterExample::createCloudletsResultTable);\nfinal var vmList = createVms(vmsNumber);\nfinal var cloudletList = createCloudlets(vmsNumber);\nbroker.submitVmList(vmList);\nbroker.submitCloudletList(cloudletList);\nfinal var broker = new DatacenterBrokerSimple(simulation);\nprivate static void createCloudletsResultTable(final DatacenterBroker broker) {\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nprivate List<Datacenter> createDatacenters(){\n.mapToObj(i -> createDatacenter())\nprivate Datacenter createDatacenter() {\n.mapToObj(i -> createHost())\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal Host host = new HostSimple(ram, bw, storage, peList);\nprivate List<Vm> createVms(final int vmsNumber) {\nfinal Vm vm = new VmSimple(lastVmId++, 1000, VM_PES);\nvm.setRam(512).setBw(1000).setSize(10000);\nprivate List<Cloudlet> createCloudlets(int cloudletsNumber) {\nfinal var utilizationModel = new UtilizationModelDynamic(0.5);\nfinal var cloudlet = new CloudletSimple(lastCloudletId++, CLOUDLET_LENGTH, CLOUDLET_PES);\ncloudlet.setUtilizationModel(utilizationModel);",
+  "metadata": {
+    "document_id": "pattern_broker_target_datacenter_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "broker_target_datacenter_example",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicySimple",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "BrokerTargetDatacenterExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "broker_target_datacenter_example",
+    "goal": "An example showing how to make the DatacenterBrokerSimple to set a specific target Datacenter to place VMs, before trying the next Datacenter if VM placement fails (due to lack of suitable Hosts).",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmAllocationPolicySimple",
+      "VmSchedulerSpaceShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "start simulation using simulation.start()",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "create DatacenterBrokerSimple using simulation",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances",
+      "create VmSimple list",
+      "create CloudletSimple list"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nsimulation = new CloudSimPlus();\ndatacenterList = createDatacenters();\nsimulation.start();\nbrokerList.forEach(BrokerTargetDatacenterExample::createCloudletsResultTable);\nfinal var vmList = createVms(vmsNumber);\nfinal var cloudletList = createCloudlets(vmsNumber);\nbroker.submitVmList(vmList);\nbroker.submitCloudletList(cloudletList);\nfinal var broker = new DatacenterBrokerSimple(simulation);\nprivate static void createCloudletsResultTable(final DatacenterBroker broker) {\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nprivate List<Datacenter> createDatacenters(){\n.mapToObj(i -> createDatacenter())\nprivate Datacenter createDatacenter() {\n.mapToObj(i -> createHost())\nreturn new DatacenterSimple(simulation, hostList);\nprivate Host createHost() {\npeList.add(new PeSimple(1000));\nfinal Host host = new HostSimple(ram, bw, storage, peList);\nprivate List<Vm> createVms(final int vmsNumber) {\nfinal Vm vm = new VmSimple(lastVmId++, 1000, VM_PES);\nvm.setRam(512).setBw(1000).setSize(10000);\nprivate List<Cloudlet> createCloudlets(int cloudletsNumber) {\nfinal var utilizationModel = new UtilizationModelDynamic(0.5);\nfinal var cloudlet = new CloudletSimple(lastCloudletId++, CLOUDLET_LENGTH, CLOUDLET_PES);\ncloudlet.setUtilizationModel(utilizationModel);",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

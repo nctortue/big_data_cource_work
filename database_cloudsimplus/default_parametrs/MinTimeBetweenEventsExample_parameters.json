@@ -1,0 +1,60 @@
+{
+  "id": "config_min_time_between_events_example_parameters",
+  "doc_title": "MinTimeBetweenEventsExample default parameters",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "configuration_context",
+  "rag_doc_type": "concept",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "MinTimeBetweenEventsExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/MinTimeBetweenEventsExample.java",
+      "copied_to": "default_parametrs/MinTimeBetweenEventsExample.java"
+    }
+  ],
+  "text_for_embedding": "MinTimeBetweenEventsExample default parameters. Document type: configuration_context. config_name: min_time_between_events_example_parameters. generation_notes: Use when generating a model similar to MinTimeBetweenEventsExample.. guardrails: Keep PE, VM and Cloudlet counts consistent with requested topology.; Do not use high-scale defaults unless explicitly requested.. defaults: HOST_PES_NUMBER=4; VM_PES_NUMBER=HOST_PES_NUMBER; CLOUDLETS=6; HOST_MIPS=1000; VM_MIPS=1000; CLOUDLET_PES=1; CLOUDLET_LENGTH=100; RAM=4096; BW=10000; STORAGE=1000000; VM_SIZE=10000; FILE_SIZE=300; OUTPUT_SIZE=300",
+  "metadata": {
+    "document_id": "config_min_time_between_events_example_parameters",
+    "internal_doc_type": "configuration_context",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "configuration_context",
+      "min_time_between_events_example_parameters"
+    ],
+    "source_files": [
+      "MinTimeBetweenEventsExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "config_name": "min_time_between_events_example_parameters",
+    "defaults": {
+      "HOST_PES_NUMBER": 4,
+      "VM_PES_NUMBER": "HOST_PES_NUMBER",
+      "CLOUDLETS": 6,
+      "HOST_MIPS": 1000,
+      "VM_MIPS": 1000,
+      "CLOUDLET_PES": 1,
+      "CLOUDLET_LENGTH": 100,
+      "RAM": 4096,
+      "BW": 10000,
+      "STORAGE": 1000000,
+      "VM_SIZE": 10000,
+      "FILE_SIZE": 300,
+      "OUTPUT_SIZE": 300
+    },
+    "generation_notes": [
+      "Use when generating a model similar to MinTimeBetweenEventsExample."
+    ],
+    "guardrails": [
+      "Keep PE, VM and Cloudlet counts consistent with requested topology.",
+      "Do not use high-scale defaults unless explicitly requested."
+    ]
+  }
+}

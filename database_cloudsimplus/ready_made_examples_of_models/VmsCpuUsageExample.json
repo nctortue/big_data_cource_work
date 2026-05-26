@@ -1,0 +1,88 @@
+{
+  "id": "pattern_vms_cpu_usage_example",
+  "doc_title": "VmsCpuUsageExample model generation pattern",
+  "platform": "cloudsim_plus",
+  "domain": "cloudsim_plus",
+  "target_index": "kb_cloudsim_plus",
+  "pipeline": "cloudsim_pipeline",
+  "doc_type": "composition_pattern",
+  "rag_doc_type": "pattern",
+  "target_consumer": "code_generation_agent",
+  "source_repository": "cloudsimplus-examples-master",
+  "source_examples": [
+    {
+      "file_name": "VmsCpuUsageExample.java",
+      "source_path": "cloudsimplus-examples-master/src/main/java/org/cloudsimplus/examples/resourceusage/VmsCpuUsageExample.java",
+      "copied_to": "ready_made_examples_of_models/VmsCpuUsageExample.java"
+    }
+  ],
+  "text_for_embedding": "VmsCpuUsageExample model generation pattern. Document type: composition_pattern. pattern_name: vms_cpu_usage_example. goal: An example showing how to create a Datacenter with two hosts and run two cloudlets on it.. construction_order: create CloudSimPlus simulation; create DatacenterBrokerSimple using simulation; submit VM list using broker.submitVmList(vmList); submit Cloudlet list using broker.submitCloudletList(cloudletList); start simulation using simulation.start(); print results using CloudletsTableBuilder; retrieve finished Cloudlets using broker.getCloudletFinishedList(); create CloudletSimple list; create VmSimple list; create DatacenterSimple using simulation and hostList. required_entities: CloudSimPlus; CloudletSchedulerTimeShared; CloudletSimple; CloudletsTableBuilder; DatacenterBrokerSimple; DatacenterSimple; HostSimple; PeSimple; UtilizationModelDynamic; VmSchedulerTimeShared. generation_notes: Use this pattern when the requested model matches the source example behavior.; Adapt entity counts and constants to the user's request.; Keep constructor, scheduler, allocation policy and broker submission patterns consistent.. guardrails: Do not start the simulation before required submissions.; Keep resource values consistent.; Do not leave placeholder text in generated Java code.. code_template: import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nfinal var simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter(simulation);\nbroker = new DatacenterBrokerSimple(simulation);\nbroker.submitVmList(vmlist);\nbroker.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nfinal var utilizationModelDynamic = new UtilizationModelDynamic(0.25);\nfinal var utilizationModelCpu = new UtilizationModelDynamic(0.5);\nfinal var cloudlet = new CloudletSimple(length, pesNumber);\ncloudlet.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModelCpu(utilizationModelCpu)\n.setUtilizationModelBw(utilizationModelDynamic)\n.setUtilizationModelRam(utilizationModelDynamic);\nfinal var vm = new VmSimple(id, mips, pesNumber);\nvm.setRam(ram).setBw(bw)\n.setSize(size)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate static Datacenter createDatacenter(CloudSimPlus simulation) {\nfinal var host = createHost(i, pesNumber, mips*i);\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate static Host createHost(final int id, final int pesNumber, final long mips) {\npeList.add(new PeSimple(mips));\nfinal var host = new HostSimple(ram, bw, storage, peList)\n.setRamProvisioner(new ResourceProvisionerSimple())\n.setBwProvisioner(new ResourceProvisionerSimple())\n.setVmScheduler(new VmSchedulerTimeShared());",
+  "metadata": {
+    "document_id": "pattern_vms_cpu_usage_example",
+    "internal_doc_type": "composition_pattern",
+    "language": "java",
+    "topics": [
+      "cloudsim_plus",
+      "composition_pattern",
+      "vms_cpu_usage_example",
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "source_files": [
+      "VmsCpuUsageExample.java"
+    ],
+    "target_index": "kb_cloudsim_plus",
+    "pipeline": "cloudsim_pipeline"
+  },
+  "content": {
+    "pattern_name": "vms_cpu_usage_example",
+    "goal": "An example showing how to create a Datacenter with two hosts and run two cloudlets on it.",
+    "required_entities": [
+      "CloudSimPlus",
+      "CloudletSchedulerTimeShared",
+      "CloudletSimple",
+      "CloudletsTableBuilder",
+      "DatacenterBrokerSimple",
+      "DatacenterSimple",
+      "HostSimple",
+      "PeSimple",
+      "UtilizationModelDynamic",
+      "VmSchedulerTimeShared",
+      "VmSimple"
+    ],
+    "construction_order": [
+      "create CloudSimPlus simulation",
+      "create DatacenterBrokerSimple using simulation",
+      "submit VM list using broker.submitVmList(vmList)",
+      "submit Cloudlet list using broker.submitCloudletList(cloudletList)",
+      "start simulation using simulation.start()",
+      "print results using CloudletsTableBuilder",
+      "retrieve finished Cloudlets using broker.getCloudletFinishedList()",
+      "create CloudletSimple list",
+      "create VmSimple list",
+      "create DatacenterSimple using simulation and hostList",
+      "create Host list with PeSimple resources",
+      "create HostSimple instances"
+    ],
+    "code_template": "import org.cloudsimplus.builders.tables.CloudletsTableBuilder;\nfinal var simulation = new CloudSimPlus();\nfinal var datacenter0 = createDatacenter(simulation);\nbroker = new DatacenterBrokerSimple(simulation);\nbroker.submitVmList(vmlist);\nbroker.submitCloudletList(cloudletList);\nsimulation.start();\nnew CloudletsTableBuilder(broker.getCloudletFinishedList())\nfinal var utilizationModelDynamic = new UtilizationModelDynamic(0.25);\nfinal var utilizationModelCpu = new UtilizationModelDynamic(0.5);\nfinal var cloudlet = new CloudletSimple(length, pesNumber);\ncloudlet.setFileSize(fileSize)\n.setOutputSize(outputSize)\n.setUtilizationModelCpu(utilizationModelCpu)\n.setUtilizationModelBw(utilizationModelDynamic)\n.setUtilizationModelRam(utilizationModelDynamic);\nfinal var vm = new VmSimple(id, mips, pesNumber);\nvm.setRam(ram).setBw(bw)\n.setSize(size)\n.setCloudletScheduler(new CloudletSchedulerTimeShared());\nprivate static Datacenter createDatacenter(CloudSimPlus simulation) {\nfinal var host = createHost(i, pesNumber, mips*i);\nfinal var dc = new DatacenterSimple(simulation, hostList);\nprivate static Host createHost(final int id, final int pesNumber, final long mips) {\npeList.add(new PeSimple(mips));\nfinal var host = new HostSimple(ram, bw, storage, peList)\n.setRamProvisioner(new ResourceProvisionerSimple())\n.setBwProvisioner(new ResourceProvisionerSimple())\n.setVmScheduler(new VmSchedulerTimeShared());",
+    "generation_notes": [
+      "Use this pattern when the requested model matches the source example behavior.",
+      "Adapt entity counts and constants to the user's request.",
+      "Keep constructor, scheduler, allocation policy and broker submission patterns consistent."
+    ],
+    "guardrails": [
+      "Do not start the simulation before required submissions.",
+      "Keep resource values consistent.",
+      "Do not leave placeholder text in generated Java code."
+    ]
+  }
+}

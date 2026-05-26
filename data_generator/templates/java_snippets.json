@@ -1,0 +1,5 @@
+[
+  "CloudSimPlus simulation = new CloudSimPlus();",
+  "Vm vm = new VmSimple(1000, 2);",
+  "Cloudlet cloudlet = new CloudletSimple(10000, 2);"
+]
